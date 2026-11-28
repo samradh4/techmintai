@@ -186,6 +186,12 @@ const jsonLd = [
           {article.slug === 'ai-agents-vs-chatbots' && (
             <p>For a practical starting point, explore <a href="/articles/automate-small-business-workflows/">five small-business workflows to automate</a> in our <a href="/category/software/">software guides</a>.</p>
           )}
+          {article.slug === 'how-to-calculate-ai-api-costs' && (
+            <p><a href="/tools/ai-api-cost/">Try the free AI API Cost Calculator</a> to compare monthly spending scenarios. It uses your own token prices and runs entirely in your browser.</p>
+          )}
+          {['what-is-vibe-coding','ai-agents-vs-chatbots','automate-small-business-workflows'].includes(article.slug) && (
+            <p>Planning an AI workload? Use our <a href="/tools/ai-api-cost/">AI API cost calculator</a> or learn <a href="/articles/how-to-calculate-ai-api-costs/">how to estimate API token costs</a> before setting a budget.</p>
+          )}
           {article.slug === 'investment-fees-compound-over-time' && (
             <p>Compare two hypothetical fee rates using our <a href="/tools/investment-fees/">Investment Fee Impact Calculator</a>. The model is illustrative and does not predict real returns.</p>
           )}

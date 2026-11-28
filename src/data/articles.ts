@@ -376,6 +376,86 @@ export const articles: Article[] = [
         "url": "https://www.investor.gov/"
       }
     ]
+  },
+  {
+    "slug": "how-to-calculate-ai-api-costs",
+    "title": "How to Calculate AI API Costs: Tokens, Pricing and Monthly Budgets",
+    "seoTitle": "How to Calculate AI API Costs | TechMintAI",
+    "category": "ai",
+    "date": "2026-11-28",
+    "readingMinutes": 6,
+    "excerpt": "Estimate AI API costs per request, per day and per month from input and output tokens, model prices and usage. Includes a worked example and free calculator.",
+    "takeaways": [
+      "Calculate input and output token costs separately using the prices for the selected model.",
+      "Multiply the estimated cost per request by actual API calls, not just the number of users.",
+      "Treat the result as a planning estimate; caching, retries, tool calls and other charges can change the bill."
+    ],
+    "blocks": [
+      {
+        "heading": "What determines the cost of an AI API request?",
+        "paragraphs": [
+          "Many text-generation APIs bill usage in tokens, which are pieces of text processed by a model. Input tokens include the instructions, user message and other context sent with a request. Output tokens cover the model’s generated response and may include other billed tokens depending on the provider and model. The exact token count depends on the model and tokenizer; a fixed word-to-token conversion is not reliable.",
+          "Some models charge different rates for input and output. The rate may be quoted per million tokens or another unit. Before estimating costs, confirm the model, pricing unit, currency and billing tier in the provider’s current official pricing documentation. The calculator on TechMintAI accepts prices per million tokens, so convert any price quoted per thousand tokens by multiplying it by 1,000."
+        ]
+      },
+      {
+        "heading": "The AI API cost formula",
+        "paragraphs": [
+          "Estimated input cost per request = input tokens ÷ 1,000,000 × input price per million tokens. Estimated output cost per request = output tokens ÷ 1,000,000 × output price per million tokens. Add the two amounts to estimate the text-token cost of one request.",
+          "For daily usage, multiply the total request cost by the number of requests per day. For a monthly estimate, multiply the daily cost by the number of active days. This is a constant-usage model. If traffic varies substantially, calculate separate estimates for each workload or sum measured usage across requests."
+        ],
+        "bullets": [
+          "Input price: use the rate for uncached input unless you have a reliable effective rate.",
+          "Output price: use the model’s applicable rate, including billed reasoning tokens in your usage count when relevant.",
+          "Requests: count retries, background calls and multiple model calls within one user interaction."
+        ]
+      },
+      {
+        "heading": "Worked example: 1,000 AI requests per day",
+        "paragraphs": [
+          "Suppose a text-based assistant averages 2,000 input tokens and 500 output tokens per API call. For this illustration only, assume input costs $1 per million tokens and output costs $4 per million tokens. These are hypothetical rates, not a current quote from any provider.",
+          "Input cost is 2,000 ÷ 1,000,000 × $1 = $0.002. Output cost is 500 ÷ 1,000,000 × $4 = $0.002. The combined cost is $0.004 per request. At 1,000 calls per day, the daily cost is $4 and the estimated cost over 30 days is $120. Of that monthly total, $60 is input cost and $60 is output cost.",
+          "If an interaction triggers three equivalent calls, estimate 3,000 daily calls instead of 1,000; the monthly example becomes $360. If different models or prompt lengths are used in those calls, calculate each type separately and add the totals."
+        ]
+      },
+      {
+        "heading": "How to use the free AI API cost calculator",
+        "paragraphs": [
+          "Enter average input tokens, average output tokens, both prices per million tokens, requests per day and active days per month. Choose the currency that matches the prices you entered. Currency selection changes display formatting only; it does not convert between currencies.",
+          "The results show the estimated monthly total, daily cost, cost per request and the monthly input and output breakdown. Try low, typical and high usage scenarios. For a UK budget, enter prices already converted into pounds if that is your chosen accounting currency; separately consider exchange rates and taxes when applicable.",
+          "The calculator runs locally in the browser and does not call an AI service. You do not need to provide prompts, API keys or customer information."
+        ]
+      },
+      {
+        "heading": "Costs the simple formula does not capture",
+        "paragraphs": [
+          "Real invoices can differ from a two-rate model. Some providers offer separate cached-input or batch rates, long-context pricing tiers, minimum charges or other discounts. Image, audio, search, retrieval, storage, tool execution and hosted infrastructure may have different pricing units. Check the actual billing documentation for each feature you use.",
+          "An agent that calls tools, retrieves large documents or retries a failed response may consume more tokens than the initial user message suggests. Track actual billed usage, including context and output tokens, across a representative sample of requests. Compare the calculator’s estimate with observed billing before committing to a customer price."
+        ]
+      },
+      {
+        "heading": "How to manage API spending without sacrificing quality",
+        "paragraphs": [
+          "Start by measuring cost per successful task rather than choosing solely by the cheapest published rate. A cheaper model that requires repeated retries can cost more overall. Compare models on representative examples, including difficult or long requests, and track accuracy, latency and usage.",
+          "Where appropriate, shorten unnecessary context, set reasonable output limits and reuse stable prompt content using provider-supported caching. Add application-level quotas and monitoring; a budget alert alone may not stop requests. For an app with paying users, include infrastructure, payment processing, support and other business costs separately from the token estimate.",
+          "Review the estimate as your workload grows. A realistic budget should reflect traffic peaks and changes to model pricing, not assume the initial example will stay constant."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI — API pricing (check current model rates)",
+        "url": "https://openai.com/api/pricing/"
+      },
+      {
+        "label": "Anthropic — pricing (check current model rates)",
+        "url": "https://www.anthropic.com/pricing"
+      },
+      {
+        "label": "Google AI for Developers — Gemini API pricing",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing"
+      }
+    ]
   }
 ];
 export const byCategory = (category: string) => articles.filter((article) => article.category === category);
