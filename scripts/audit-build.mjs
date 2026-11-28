@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 
 const directory = 'dist';
 if (!fs.existsSync(directory)) {
@@ -48,6 +49,49 @@ for (const required of ['robots.txt','sitemap-index.xml','rss.xml','guides/index
   if (!fs.existsSync(path.join(directory,required))) errors.push(`${required}: missing required output`);
 }
 if (pages.length < 22) errors.push(`Only ${pages.length} pages built; expected at least 22`);
+
+// Exercise the published calculator script with a minimal DOM harness.
+// This verifies arithmetic, formatting, invalid input handling and one legacy calculator.
+const calculatorScript = fs.readFileSync(path.join(directory,'js/calculators.js'),'utf8');
+function simulateCalculator(type, values, invalid=false) {
+  const element=()=>({children:[],textContent:'',hidden:true,append(...nodes){this.children.push(...nodes);},replaceChildren(...nodes){this.children=nodes;}});
+  const output=element(), error=element();
+  const fields=Object.fromEntries(Object.entries(values).map(([key,value])=>[key,{value:String(value),checkValidity:()=>!invalid}]));
+  const form={dataset:{calculator:type},elements:{namedItem:key=>fields[key]},querySelectorAll:()=>Object.entries(fields).filter(([key])=>key!=='currency').map(([,field])=>field),addEventListener(){}};
+  const document={querySelector:()=>form,getElementById:id=>id==='calc-output'?output:error,createElement:element};
+  vm.runInNewContext(calculatorScript,{document,Intl});
+  return {error:!error.hidden,values:Object.fromEntries((output.children[0]?.children??[]).map(node=>[node.children[1].textContent,node.children[0].textContent]))};
+}
+const apiDefaults={currency:'USD',inputTokens:2000,outputTokens:500,inputPrice:1,outputPrice:4,requests:1000,days:30};
+const defaultApi=simulateCalculator('ai-api-cost',apiDefaults);
+for(const [label,expected] of Object.entries({'Estimated monthly cost':'$120.00','Cost per request':'$0.004','Daily cost':'$4.00','Monthly input cost':'$60.00','Monthly output cost':'$60.00'})){
+  if(defaultApi.error||defaultApi.values[label]!==expected) errors.push('API calculator default: '+label+' expected '+expected+' got '+defaultApi.values[label]);
+}
+const freeApi=simulateCalculator('ai-api-cost',{...apiDefaults,inputPrice:0,outputPrice:0});
+if(freeApi.error||freeApi.values['Estimated monthly cost']!=='$0.00') errors.push('API calculator must support zero prices');
+const inactiveApi=simulateCalculator('ai-api-cost',{...apiDefaults,requests:0});
+if(inactiveApi.error||inactiveApi.values['Estimated monthly cost']!=='$0.00'||inactiveApi.values['Cost per request']!=='$0.004') errors.push('API calculator must support zero requests');
+const tinyApi=simulateCalculator('ai-api-cost',{...apiDefaults,inputTokens:1,outputTokens:0,inputPrice:0.0001});
+if(tinyApi.error||tinyApi.values['Cost per request']!=='Less than $0.00000001') errors.push('API calculator must not display tiny positive costs as zero');
+const gbpApi=simulateCalculator('ai-api-cost',{...apiDefaults,currency:'GBP'});
+if(gbpApi.error||gbpApi.values['Estimated monthly cost']!=='£120.00') errors.push('API calculator currency display must not convert prices');
+const invalidApi=simulateCalculator('ai-api-cost',{...apiDefaults,days:32},true);
+if(!invalidApi.error||Object.keys(invalidApi.values).length) errors.push('API calculator must reject invalid input');
+const largeApi=simulateCalculator('ai-api-cost',{...apiDefaults,inputTokens:1e9,outputTokens:1e9,inputPrice:1e6,outputPrice:1e6,requests:1e9});
+if(!largeApi.error||Object.keys(largeApi.values).length) errors.push('API calculator must reject impractically large totals');
+const legacy=simulateCalculator('compound-interest',{currency:'USD',principal:1000,monthly:100,rate:0,years:1});
+if(legacy.error||legacy.values['Estimated balance']!=='$2,200') errors.push('Existing compound-interest calculation changed');
+const apiPage=path.join(directory,'tools/ai-api-cost/index.html');
+const apiArticle=path.join(directory,'articles/how-to-calculate-ai-api-costs/index.html');
+if(!fs.existsSync(apiPage)||!fs.existsSync(apiArticle)) errors.push('AI API calculator or article missing from build');
+else {
+  const toolHtml=fs.readFileSync(apiPage,'utf8'), articleHtml=fs.readFileSync(apiArticle,'utf8');
+  if(!toolHtml.includes('data-calculator="ai-api-cost"')||!toolHtml.includes('/articles/how-to-calculate-ai-api-costs/')) errors.push('AI API calculator markup or guide link missing');
+  if(!articleHtml.includes('/tools/ai-api-cost/')||!articleHtml.includes('<title>How to Calculate AI API Costs | TechMintAI</title>')) errors.push('AI API guide link or SEO title missing');
+  const sitemaps=paths.filter(file=>/sitemap[^/]*\.xml$/.test(file)).map(file=>fs.readFileSync(file,'utf8')).join('');
+  for(const url of ['https://techmintai.com/tools/ai-api-cost/','https://techmintai.com/articles/how-to-calculate-ai-api-costs/']) if(!sitemaps.includes(url)) errors.push('Missing sitemap URL: '+url);
+}
+
 if (errors.length) {
   console.error('Audit failed:\n'+errors.join('\n'));
   process.exit(1);
