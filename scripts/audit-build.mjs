@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import {webcrypto} from 'node:crypto';
 
 const directory = 'dist';
 if (!fs.existsSync(directory)) {
@@ -90,6 +91,49 @@ else {
   if(!articleHtml.includes('/tools/ai-api-cost/')||!articleHtml.includes('<title>How to Calculate AI API Costs | TechMintAI</title>')) errors.push('AI API guide link or SEO title missing');
   const sitemaps=paths.filter(file=>/sitemap[^/]*\.xml$/.test(file)).map(file=>fs.readFileSync(file,'utf8')).join('');
   for(const url of ['https://techmintai.com/tools/ai-api-cost/','https://techmintai.com/articles/how-to-calculate-ai-api-costs/']) if(!sitemaps.includes(url)) errors.push('Missing sitemap URL: '+url);
+}
+
+
+// Password tool: test actual published code, not a duplicate implementation.
+const passwordPage=path.join(directory,'tools/password-generator/index.html');
+const passwordArticle=path.join(directory,'articles/how-to-create-strong-passwords/index.html');
+const passwordScript=path.join(directory,'js/password-tool.js');
+if(![passwordPage,passwordArticle,passwordScript].every(file=>fs.existsSync(file))) errors.push('Password tool, script or guide missing');
+else {
+  const {generatePassword,assessSample}=await import('../dist/js/password-tool.js');
+  const assert=(condition,label)=>{if(!condition)errors.push('Password tool: '+label);};
+  const groups=['lower','upper','digits','symbols'];
+  for(let i=0;i<24;i++){
+    const generated=generatePassword(24,groups,true,webcrypto);
+    assert(generated.length===24,'default length');
+    assert(/[a-z]/.test(generated)&&/[A-Z]/.test(generated)&&/[0-9]/.test(generated)&&/[^a-zA-Z0-9]/.test(generated),'each chosen group present');
+    assert(!/[0O1lI]/.test(generated),'ambiguous characters excluded');
+  }
+  assert(/^[a-z]{12}$/.test(generatePassword(12,['lower'],false,webcrypto)),'lowercase only / minimum length');
+  assert(/^[0-9]{128}$/.test(generatePassword(128,['digits'],false,webcrypto)),'digits only / maximum length');
+  for(const [length,selected,rng] of [[11,groups,webcrypto],[129,groups,webcrypto],[12.5,groups,webcrypto],[24,[],webcrypto],[24,['invalid'],webcrypto],[24,groups,null]]){
+    let rejected=false;try{generatePassword(length,selected,false,rng);}catch{rejected=true;}
+    assert(rejected,'reject invalid length, selection or missing crypto');
+  }
+  // First byte must be rejected when 256 does not divide the pool size.
+  const deterministic={getRandomValues(buffer){buffer.fill(0);buffer[0]=255;buffer[1]=1;return buffer;}};
+  assert(generatePassword(12,['lower'],false,deterministic)==='baaaaaaaaaaa','unbiased rejection of out-of-range byte');
+  assert(assessSample('').level===0,'empty sample');
+  for(const sample of ['short','Password1234567890!','aaaaaaaaaaaaaaaaaaaaaaaa','abcdefghijklmno','12345678901234567890']){
+    assert(assessSample(sample).level===1,'obvious weak sample');
+  }
+  assert(assessSample('N7x!h4qZp6&cV2r9').level===2,'medium length warning');
+  assert(assessSample('N7x!h4qZp6&cV2r9T8s?m5').label==='No obvious weak pattern found','avoid guaranteeing strength');
+  const html=fs.readFileSync(passwordPage,'utf8').replace(/&#(?:39|x27);|&apos;/gi,"'");
+  const guide=fs.readFileSync(passwordArticle,'utf8');
+  assert(html.includes('connect-src \'none\'')&&html.includes('form-action \'none\'')&&html.includes('script-src \'self\''),'strict page CSP');
+  assert(html.includes('data-ga4-id=""')&&html.includes('data-clarity-id=""'),'tracking IDs disabled');
+  assert(!/\/js\/consent\.js|googletagmanager\.com|clarity\.ms|adsbygoogle\.js/.test(html),'no analytics or advertising scripts');
+  assert(!/<form(?:\s|>)/i.test(html),'no form submission');
+  assert(html.includes('/js/password-tool.js')&&html.includes('/articles/how-to-create-strong-passwords/'),'script and guide link');
+  assert(guide.includes('/tools/password-generator/')&&guide.includes('<title>How to Create Strong Passwords | TechMintAI</title>'),'guide link and title');
+  const xml=paths.filter(file=>/sitemap[^/]*\.xml$/.test(file)).map(file=>fs.readFileSync(file,'utf8')).join('');
+  for(const url of ['https://techmintai.com/tools/password-generator/','https://techmintai.com/articles/how-to-create-strong-passwords/']) assert(xml.includes(url),'sitemap includes '+url);
 }
 
 if (errors.length) {
