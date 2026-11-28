@@ -456,6 +456,85 @@ export const articles: Article[] = [
         "url": "https://ai.google.dev/gemini-api/docs/pricing"
       }
     ]
+  },
+  {
+    "slug": "how-to-create-strong-passwords",
+    "title": "How to Create Strong Passwords and Keep Your Accounts Safer",
+    "seoTitle": "How to Create Strong Passwords | TechMintAI",
+    "category": "technology",
+    "date": "2026-11-28",
+    "readingMinutes": 6,
+    "excerpt": "Learn why unique random passwords, password managers and passkeys matter, how to use a local generator, and what a password strength checker cannot tell you.",
+    "takeaways": [
+      "Use a unique, sufficiently long random password for every account.",
+      "Use a trusted password manager and enable multi-factor authentication or passkeys where available.",
+      "A password strength indicator cannot prove that a password is safe or has never been exposed."
+    ],
+    "blocks": [
+      {
+        "heading": "What makes a password hard to guess?",
+        "paragraphs": [
+          "A useful password is difficult for someone else to predict and is unique to one account. Length helps, but a long familiar quotation or a repeated pattern can still be easier to guess than a shorter random string. An attacker can try commonly used passwords, words, dates and combinations before trying every possible character combination.",
+          "A randomly generated password avoids depending on your name, birthday or preferences. When a website permits it, aim for 20 or more randomly selected characters. Some services enforce their own limits; follow those requirements without reusing a password."
+        ]
+      },
+      {
+        "heading": "How to generate a random password safely",
+        "paragraphs": [
+          "Use a trusted password manager's built-in generator or a reputable tool that creates passwords locally with cryptographic randomness. Choose a length, select permitted character groups and generate a fresh value. There is no requirement to memorize a long random string if a trusted manager stores it securely.",
+          "For example, a 24-character random password using letters, numbers and permitted punctuation is a useful default for many sites. Do not use an example password printed in an article, and do not reuse a generated password across accounts. Store it directly in your password manager.",
+          "TechMintAI's generator uses the browser's Web Crypto random-number interface. The generator runs on the device and stops if secure randomness is unavailable. The tool page excludes analytics, ads and recording scripts. Browser extensions, malware and clipboard history may still expose information, so a dedicated trusted password manager remains a good choice for important accounts."
+        ]
+      },
+      {
+        "heading": "What a password strength checker actually measures",
+        "paragraphs": [
+          "Basic checkers can look for short lengths, obvious repeated characters and simple sequences. More advanced estimators may compare patterns against larger dictionaries and other data. No checker can establish that an arbitrary string is unpredictable just from looking at it.",
+          "For example, appending numbers to a familiar word may meet a site's character rules without making it meaningfully difficult to guess. Our checker highlights some common patterns but does not query breach databases, provide a time-to-crack estimate or certify a password as secure. Test with made-up samples only; never paste an active password into a web checker."
+        ]
+      },
+      {
+        "heading": "Why unique passwords matter more than clever variations",
+        "paragraphs": [
+          "If one service loses a password in a data breach, attackers may try the same credentials on other services. This is known as credential stuffing. Small variations on a shared password can also be predictable. Using a different randomly generated password for each account limits the impact of a single exposed credential.",
+          "Start with your email, financial accounts and accounts that can reset other passwords. Store recovery codes securely and separately from the places they protect. If a password may have been compromised, change it from the legitimate service and review active sessions and recovery settings."
+        ]
+      },
+      {
+        "heading": "Password managers, multi-factor authentication and passkeys",
+        "paragraphs": [
+          "A password manager stores your credentials so you can use different passwords without remembering each one. Choose a reputable manager, protect its account with a unique master credential and enable available additional authentication. Keep its software updated and make a secure recovery plan.",
+          "Multi-factor authentication adds another check beyond a password. Passkeys use public-key credentials and are designed to resist many ordinary phishing attempts because authentication is tied to the legitimate service. Availability and recovery options vary by device and provider, so review how your accounts support them."
+        ]
+      },
+      {
+        "heading": "A practical account security checklist",
+        "paragraphs": [
+          "Make a list of important accounts and check them one at a time. Replace reused or exposed passwords, turn on available multi-factor authentication and verify recovery information. Use the official app or type a known address rather than following an unexpected login link.",
+          "Avoid sending passwords or authentication codes by email or messaging. Keep devices updated and protect your screen and clipboard. Account safety depends on more than password length: secure recovery, phishing awareness and trustworthy devices all matter."
+        ],
+        "bullets": [
+          "Generate a new unique password for each account.",
+          "Keep it in a trusted manager instead of a spreadsheet or shared chat.",
+          "Use passkeys or additional authentication when available.",
+          "Change credentials promptly when exposure is suspected."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "NIST — Digital Identity Guidelines",
+        "url": "https://pages.nist.gov/800-63-4/"
+      },
+      {
+        "label": "CISA — Use strong passwords",
+        "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords"
+      },
+      {
+        "label": "MDN — Crypto.getRandomValues",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues"
+      }
+    ]
   }
 ];
 export const byCategory = (category: string) => articles.filter((article) => article.category === category);
