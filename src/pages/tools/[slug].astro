@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { tools, canonical } from '../../config';
-export function getStaticPaths(){return tools.map(tool=>({params:{slug:tool.slug},props:{tool}}));}
+export function getStaticPaths(){return tools.filter(tool=>tool.slug!=='password-generator').map(tool=>({params:{slug:tool.slug},props:{tool}}));}
 const {tool}=Astro.props;
 const isApiCost = tool.slug === 'ai-api-cost';
 const fields = {

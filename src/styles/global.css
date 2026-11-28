@@ -285,3 +285,15 @@ img,svg{max-width:100%}
 @media(max-width:720px){.archive-heading{font-size:.66rem}.not-found{padding:60px 0 80px}}
 
 .privacy-choices{font:inherit;color:inherit;background:transparent;border:0;padding:0;text-decoration:underline;cursor:pointer;text-align:left}.privacy-choices:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* Password tool only: use the existing editorial form and button styling. */
+.password-card h2{font-family:Georgia,serif;font-size:1.6rem;font-weight:500;margin:0 0 12px}
+.pw-options{border:1px solid var(--line);padding:15px;margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pw-options legend{font-weight:750;font-size:.85rem;padding:0 6px}
+.pw-options label{display:flex;align-items:center;gap:8px;font-size:.85rem;line-height:1.5}
+.pw-options input{accent-color:var(--accent);width:18px;height:18px;flex:none}
+.pw-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.pw-actions button:disabled{opacity:.5;cursor:not-allowed}
+.password-card meter{display:block;width:100%;height:18px;margin:8px 0 12px;accent-color:var(--accent)}
+#pw-generated,#pw-sample{font-family:ui-monospace,monospace;letter-spacing:.03em}
+@media(max-width:560px){.pw-options{grid-template-columns:1fr}.pw-actions .button{flex:1 1 auto}}
