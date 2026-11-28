@@ -127,7 +127,7 @@ else {
   const html=fs.readFileSync(passwordPage,'utf8').replace(/&#(?:39|x27);|&apos;/gi,"'");
   const guide=fs.readFileSync(passwordArticle,'utf8');
   assert(html.includes('connect-src \'none\'')&&html.includes('form-action \'none\'')&&html.includes('script-src \'self\''),'strict page CSP');
-  assert(html.includes('data-ga4-id=""')&&html.includes('data-clarity-id=""'),'tracking IDs disabled');
+  assert(!/\bdata-(?:ga4|clarity)-id\b/.test(html),'tracking IDs absent from private page');
   assert(!/\/js\/consent\.js|googletagmanager\.com|clarity\.ms|adsbygoogle\.js/.test(html),'no analytics or advertising scripts');
   assert(!/<form(?:\s|>)/i.test(html),'no form submission');
   assert(html.includes('/js/password-tool.js')&&html.includes('/articles/how-to-create-strong-passwords/'),'script and guide link');
