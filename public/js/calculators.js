@@ -3,12 +3,29 @@ if(form){
   const output=document.getElementById('calc-output');
   const error=document.getElementById('calc-error');
   const money=(num,ccy)=>new Intl.NumberFormat('en-US',{style:'currency',currency:ccy,maximumFractionDigits:0}).format(num);
+  const render=(items,currency,format=money)=>{
+    const wrap=document.createElement('div');wrap.className='results';
+    for(const [label,val] of items){const col=document.createElement('div'),b=document.createElement('b'),span=document.createElement('span');b.textContent=format(val,currency);span.textContent=label;col.append(b,span);wrap.append(col);}
+    output.replaceChildren(wrap);
+  };
+  const apiMoney=(num,ccy)=>{
+    const format=new Intl.NumberFormat('en-US',{style:'currency',currency:ccy,minimumFractionDigits:2,maximumFractionDigits:8});
+    return num>0&&num<1e-8?'Less than '+format.format(1e-8):format.format(num);
+  };
   const calc=()=>{
     const get=(name)=>Number(form.elements.namedItem(name)?.value ?? 0);
     const typ=form.dataset.calculator,currency=form.elements.namedItem('currency')?.value||'USD';
     const inputs=[...form.querySelectorAll('input[type=number]')];
     if(inputs.some(input=>!input.checkValidity()||!Number.isFinite(Number(input.value)))) { error.hidden=false;error.textContent='Please check the input values and their allowed ranges.';output.replaceChildren();return; }
     error.hidden=true;error.textContent='';
+    if(typ==='ai-api-cost'){
+      const input=get('inputTokens')/1e6*get('inputPrice'),generated=get('outputTokens')/1e6*get('outputPrice');
+      const requests=get('requests'),days=get('days'),perRequest=input+generated,perDay=perRequest*requests;
+      const items=[['Estimated monthly cost',perDay*days],['Cost per request',perRequest],['Daily cost',perDay],['Monthly input cost',input*requests*days],['Monthly output cost',generated*requests*days]];
+      if(items.some(x=>!Number.isFinite(x[1])||x[1]<0||x[1]>1e16)){error.hidden=false;error.textContent='This combination gives an impractically large result. Please use smaller inputs.';output.replaceChildren();return;}
+      render(items,currency,apiMoney);
+      return;
+    }
     const P=get('principal'),m=get('monthly'),r=get('rate')/100/12,n=Math.round(get('years')*12);let items=[];
     if(n<=0){error.hidden=false;error.textContent='Please choose a longer time period.';return;}
     const grow=(value)=>Math.pow(1+r,n)*value;
@@ -39,9 +56,7 @@ if(form){
       items=[['Fund A projected value',fundA],['Fund B projected value',fundB],['Difference: A minus B',fundA-fundB]];
     }
     if(items.some(x=>!Number.isFinite(x[1])||Math.abs(x[1])>1e16)){error.hidden=false;error.textContent='This combination gives an impractically large result. Please use smaller inputs.';output.replaceChildren();return;}
-    const wrap=document.createElement('div');wrap.className='results';
-    for(const [label,val] of items){let col=document.createElement('div'),b=document.createElement('b'),span=document.createElement('span');b.textContent=money(val,currency);span.textContent=label;col.append(b,span);wrap.append(col);}
-    output.replaceChildren(wrap);
+    render(items,currency);
   };
   form.addEventListener('submit',e=>{e.preventDefault();calc();});
   calc();
