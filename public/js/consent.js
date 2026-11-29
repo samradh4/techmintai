@@ -1,7 +1,6 @@
 (()=>{
   const root=document.documentElement;
   const ga=root.dataset.ga4Id||'';
-  const clarity=root.dataset.clarityId||'';
   const banner=document.getElementById('analytics-consent');
   const settings=document.getElementById('privacy-choices');
   if(!banner)return;
@@ -9,7 +8,7 @@
   let saved='';
   try{
     saved=localStorage.getItem(key)||'';
-    // Preserve older refusals; prior GA-only acceptance is not consent to Clarity.
+    // Preserve older refusals. Existing v2 acceptance covers the remaining GA-only analytics.
     if(!saved&&localStorage.getItem('techmintai_analytics_consent_v1')==='decline')saved='decline';
   }catch{}
   let loaded=false;
@@ -26,22 +25,20 @@
       script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ga);
       script.async=true;document.head.append(script);
     }
-    if(/^[a-z0-9]{5,20}$/.test(clarity)){
-      window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments);};
-      window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'granted'});
-      const script=document.createElement('script');
-      script.src='https://www.clarity.ms/tag/'+encodeURIComponent(clarity);
-      script.async=true;document.head.append(script);
-    }
+
   };
-  const clearCookies=()=>{
-    document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>/^(_ga(?:_|$)|_gid$|_gat(?:_|$)|_clck$|_clsk$)/.test(n)).forEach(n=>{
+  const clearCookies=(pattern)=>{
+    document.cookie.split(';').map(c=>c.split('=')[0].trim()).filter(n=>pattern.test(n)).forEach(n=>{
       document.cookie=n+'=; Max-Age=0; Path=/; SameSite=Lax';
       document.cookie=n+'=; Max-Age=0; Path=/; Domain=techmintai.com; SameSite=Lax';
     });
   };
+  const gaCookies=/^(_ga(?:_|$)|_gid$|_gat(?:_|$))/;
+  // Remove known legacy first-party recording cookies even for returning consenting users.
+  // Third-party-domain cookies cannot be deleted by this website.
+  clearCookies(/^(_clck|_clsk)$/);
   if(saved==='accept')load();
-  else if(saved==='decline')clearCookies();
+  else if(saved==='decline')clearCookies(gaCookies);
   else banner.hidden=false;
   if(settings)settings.addEventListener('click',()=>{banner.hidden=false;banner.querySelector('[data-consent="decline"]')?.focus();});
   banner.querySelectorAll('[data-consent]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -52,8 +49,7 @@
     if(choice==='accept')load();
     else{
       if(/^G-[A-Z0-9]+$/.test(ga))window['ga-disable-'+ga]=true;
-      if(typeof window.clarity==='function')window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});
-      clearCookies();
+      clearCookies(gaCookies);
       if(loaded)window.location.reload();
     }
   }));
