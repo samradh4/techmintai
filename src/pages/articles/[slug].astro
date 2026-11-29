@@ -186,6 +186,9 @@ const jsonLd = [
           {article.slug === 'ai-agents-vs-chatbots' && (
             <p>For a practical starting point, explore <a href="/articles/automate-small-business-workflows/">five small-business workflows to automate</a> in our <a href="/category/software/">software guides</a>.</p>
           )}
+          {['how-to-create-strong-passwords','password-managers-and-passkeys','ai-budgeting-apps-guide','automate-small-business-workflows'].includes(article.slug) && (
+            <p>Before authorizing a transfer or connecting a payment workflow, use our <a href="/articles/recognize-digital-payment-scams/">five checks for verifying a digital payment request</a> and independently confirm unexpected changes to payment details.</p>
+          )}
           {['how-to-create-strong-passwords','password-managers-and-passkeys','recognize-digital-payment-scams'].includes(article.slug) && (
             <p>Explore our <a href="/tools/password-generator/">browser-based password generator and sample strength checker</a> to learn about random passwords and weak patterns. Never enter an active account password into a web checker.</p>
           )}
