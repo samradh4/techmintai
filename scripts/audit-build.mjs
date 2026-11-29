@@ -177,6 +177,18 @@ for(const file of ['vercel.json','netlify.toml']){
   if(!source.includes('www.googletagmanager.com')||!source.includes('google-analytics.com')||!source.includes('pagead2.googlesyndication.com'))errors.push(file+': required Google origins missing');
 }
 
+
+// Keep the existing payment guide URL, direct answer and substantive examples intact.
+const paymentGuide=fs.readFileSync(path.join(directory,'articles/recognize-digital-payment-scams/index.html'),'utf8');
+if(!paymentGuide.includes('<title>Verify a Digital Payment Request Before Sending Money</title>'))errors.push('Payment guide search title missing');
+if(!paymentGuide.includes('Three realistic payment verification examples')||!paymentGuide.includes('Before sending money, contact the requester'))errors.push('Payment guide practical answer missing');
+if(!paymentGuide.includes('href="https://techmintai.com/articles/recognize-digital-payment-scams/"'))errors.push('Payment guide canonical changed');
+for(const slug of ['how-to-create-strong-passwords','password-managers-and-passkeys','ai-budgeting-apps-guide','automate-small-business-workflows']){
+  if(!fs.readFileSync(path.join(directory,'articles',slug,'index.html'),'utf8').includes('href="/articles/recognize-digital-payment-scams/"'))errors.push('Missing payment guide link: '+slug);
+}
+const ratesGuide=fs.readFileSync(path.join(directory,'articles/apr-vs-apy-explained/index.html'),'utf8');
+if(!ratesGuide.includes('annual equivalent rate (AER)')||!ratesGuide.includes('5.116%'))errors.push('Rate comparison explanation missing');
+
 if (errors.length) {
   console.error('Audit failed:\n'+errors.join('\n'));
   process.exit(1);
