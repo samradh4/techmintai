@@ -20,9 +20,7 @@ const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Practical 
 const url = canonical(path);
 const ogImage = canonical('/og-default.png');
 const ga4Id = privateTool ? '' : (import.meta.env.PUBLIC_GA4_ID || '');
-// Session recordings are limited to editorial pages; never capture calculator or search inputs.
-const clarityId = !privateTool && /^\/(?:$|articles\/|category\/|guides\/?$)/.test(path) ? 'zjwxtjygy6' : '';
-const hasAnalytics = /^G-[A-Z0-9]+$/.test(ga4Id) || !!clarityId;
+const hasAnalytics = /^G-[A-Z0-9]+$/.test(ga4Id);
 const adClient = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID || '';
 const adsConsentConfigured = import.meta.env.PUBLIC_ADS_CONSENT_CONFIGURED === 'true';
 const showAds = !privateTool && /^ca-pub-\d+$/.test(adClient) && adsConsentConfigured;
@@ -47,7 +45,7 @@ const graph = [organization, website, webpage, ...additional.map(item => {
 const serializedSchema = JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');
 ---
 <!doctype html>
-<html lang="en" data-ga4-id={privateTool ? undefined : (/^G-[A-Z0-9]+$/.test(ga4Id) ? ga4Id : '')} data-clarity-id={privateTool ? undefined : clarityId}>
+<html lang="en" data-ga4-id={privateTool ? undefined : (/^G-[A-Z0-9]+$/.test(ga4Id) ? ga4Id : '')}>
   <head>
     <meta charset="utf-8" />
     {privateTool && <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; worker-src 'none'" />}
@@ -83,7 +81,7 @@ const serializedSchema = JSON.stringify({'@context':'https://schema.org','@graph
     <script type="application/ld+json" set:html={serializedSchema} />
     {showAds && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous" />}
   </head>
-  <body data-clarity-mask={clarityId ? 'true' : undefined}>
+  <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="masthead-strip">
@@ -145,7 +143,7 @@ const serializedSchema = JSON.stringify({'@context':'https://schema.org','@graph
       </div>
     </footer>
     {hasAnalytics && <>
-      <div class="cookie-banner" id="analytics-consent" hidden><strong>Optional analytics</strong><p>With your permission, we use Google Analytics and Microsoft Clarity (masked session recordings and heatmaps on editorial pages only) to understand and improve the site. These are optional and do not enable advertising. <a href="/privacy/">Read our privacy policy.</a></p><div class="cookie-actions"><button type="button" class="accept" data-consent="accept">Allow analytics</button><button type="button" class="decline" data-consent="decline">Decline analytics</button></div></div>
+      <div class="cookie-banner" id="analytics-consent" hidden><strong>Optional analytics</strong><p>With your permission, we use Google Analytics to measure visits and engagement. Analytics is optional and does not enable advertising. <a href="/privacy/">Read our privacy policy.</a></p><div class="cookie-actions"><button type="button" class="accept" data-consent="accept">Allow analytics</button><button type="button" class="decline" data-consent="decline">Decline analytics</button></div></div>
       <script src="/js/consent.js" defer></script>
     </>}
   </body>

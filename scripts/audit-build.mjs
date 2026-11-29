@@ -136,6 +136,47 @@ else {
   for(const url of ['https://techmintai.com/tools/password-generator/','https://techmintai.com/articles/how-to-create-strong-passwords/']) assert(xml.includes(url),'sitemap includes '+url);
 }
 
+
+// Ensure recording service cannot reappear in any built page or script.
+// Historical privacy-policy disclosures are intentionally permitted.
+for(const file of pages){
+  const html=fs.readFileSync(file,'utf8');
+  if(/data-clarity-(?:id|mask)|zjwxtjygy6|(?:www\.)?clarity\.ms/i.test(html))errors.push(file+': recording integration found');
+  if(!html.includes('<meta name="google-adsense-account" content="ca-pub-7796936600916162"'))errors.push(file+': AdSense ownership verification missing');
+}
+const consentSource=fs.readFileSync(path.join(directory,'js/consent.js'),'utf8');
+if(/clarity\.ms|window\.clarity|clarityId|zjwxtjygy6/i.test(consentSource))errors.push('Recording loader still present');
+function simulateConsent(saved={},cookies='_clck=old; _clsk=old; _ga=existing'){
+  const loads=[],writes=[],calls=[],handlers={};
+  const banner={hidden:true,querySelector:()=>({focus(){}}),querySelectorAll:()=>['accept','decline'].map(choice=>({dataset:{consent:choice},addEventListener(_event,fn){handlers[choice]=fn;}}))};
+  const doc={documentElement:{dataset:{ga4Id:'G-TEST123'}},getElementById:id=>id==='analytics-consent'?banner:{addEventListener(_event,fn){handlers.settings=fn;}},createElement:()=>({}),head:{append(script){loads.push(script.src);}}};
+  Object.defineProperty(doc,'cookie',{get:()=>cookies,set:v=>writes.push(v)});
+  const win={location:{reload(){calls.push('reload');}}};
+  const storage={getItem:key=>saved[key]??null,setItem:(key,value)=>{saved[key]=value;}};
+  vm.runInNewContext(consentSource,{document:doc,window:win,localStorage:storage,Date,encodeURIComponent});
+  return {loads,writes,calls,handlers,banner,win,saved};
+}
+const newVisitor=simulateConsent();
+if(newVisitor.loads.length||newVisitor.banner.hidden)errors.push('GA consent must be opt-in');
+newVisitor.handlers.accept();
+if(newVisitor.loads.length!==1||!newVisitor.loads[0].includes('googletagmanager.com/gtag/js?id=G-TEST123'))errors.push('GA script must load once after consent');
+if(!newVisitor.win.dataLayer?.some(args=>args[0]==='config'&&args[1]==='G-TEST123'&&args[2].allow_google_signals===false&&args[2].allow_ad_personalization_signals===false))errors.push('GA advertising signals must stay disabled');
+newVisitor.handlers.accept();
+if(newVisitor.loads.length!==1)errors.push('Duplicate GA loader');
+newVisitor.handlers.decline();
+if(!newVisitor.win['ga-disable-G-TEST123']||!newVisitor.calls.includes('reload')||!newVisitor.writes.some(x=>x.startsWith('_ga=;')))errors.push('GA withdrawal failed');
+const prior=simulateConsent({'techmintai_analytics_consent_v2':'accept'});
+if(prior.loads.length!==1||!prior.writes.some(x=>x.startsWith('_clck=;'))||!prior.writes.some(x=>x.startsWith('_clsk=;'))||prior.writes.some(x=>x.startsWith('_ga=;')))errors.push('Existing consent or legacy cookie cleanup failed');
+for(const saved of [{'techmintai_analytics_consent_v2':'decline'},{'techmintai_analytics_consent_v1':'decline'}]){
+  const declined=simulateConsent(saved);
+  if(declined.loads.length||!declined.banner.hidden||!declined.writes.some(x=>x.startsWith('_ga=;')))errors.push('Prior refusal must stay respected');
+}
+for(const file of ['vercel.json','netlify.toml']){
+  const source=fs.readFileSync(file,'utf8');
+  if(/clarity\.ms|c\.bing\.com/i.test(source))errors.push(file+': obsolete recording origins permitted');
+  if(!source.includes('www.googletagmanager.com')||!source.includes('google-analytics.com')||!source.includes('pagead2.googlesyndication.com'))errors.push(file+': required Google origins missing');
+}
+
 if (errors.length) {
   console.error('Audit failed:\n'+errors.join('\n'));
   process.exit(1);
