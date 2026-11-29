@@ -186,6 +186,12 @@ const jsonLd = [
           {article.slug === 'ai-agents-vs-chatbots' && (
             <p>For a practical starting point, explore <a href="/articles/automate-small-business-workflows/">five small-business workflows to automate</a> in our <a href="/category/software/">software guides</a>.</p>
           )}
+          {article.slug === 'how-to-spot-ai-voice-scams' && (
+            <p>For payment-specific checks, read our <a href="/articles/recognize-digital-payment-scams/">guide to verifying digital payment requests</a>. To secure accounts against further compromise, see <a href="/articles/password-managers-and-passkeys/">password managers and passkeys</a>.</p>
+          )}
+          {['recognize-digital-payment-scams','ai-agents-vs-chatbots','password-managers-and-passkeys'].includes(article.slug) && (
+            <p>A familiar voice is not proof of identity. Learn <a href="/articles/how-to-spot-ai-voice-scams/">how to spot AI voice scams before sending money</a> and verify unexpected calls independently.</p>
+          )}
           {['how-to-create-strong-passwords','password-managers-and-passkeys','ai-budgeting-apps-guide','automate-small-business-workflows'].includes(article.slug) && (
             <p>Before authorizing a transfer or connecting a payment workflow, use our <a href="/articles/recognize-digital-payment-scams/">five checks for verifying a digital payment request</a> and independently confirm unexpected changes to payment details.</p>
           )}

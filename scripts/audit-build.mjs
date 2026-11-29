@@ -189,6 +189,22 @@ for(const slug of ['how-to-create-strong-passwords','password-managers-and-passk
 const ratesGuide=fs.readFileSync(path.join(directory,'articles/apr-vs-apy-explained/index.html'),'utf8');
 if(!ratesGuide.includes('annual equivalent rate (AER)')||!ratesGuide.includes('5.116%'))errors.push('Rate comparison explanation missing');
 
+
+// Voice scam guide: ensure publication, original intent, source links and navigation.
+const voicePath='/articles/how-to-spot-ai-voice-scams/';
+const voiceFile=path.join(directory,'articles/how-to-spot-ai-voice-scams/index.html');
+if(!fs.existsSync(voiceFile))errors.push('Voice scam guide not built');
+else{
+  const voiceHtml=fs.readFileSync(voiceFile,'utf8');
+  for(const value of ['<title>How to Spot AI Voice Scams Before Sending Money</title>','https://techmintai.com'+voicePath,'Three scenarios to recognize','hypothetical','Police Scotland','ReportFraud.ftc.gov','https://www.reportfraud.police.uk/reporting-a-fraud/','https://consumer.ftc.gov/articles/what-do-if-you-were-scammed','href="/articles/recognize-digital-payment-scams/"','href="/articles/password-managers-and-passkeys/"'])if(!voiceHtml.includes(value))errors.push('Voice scam guide missing: '+value);
+}
+for(const route of ['index.html','category/fintech/index.html','guides/index.html','articles/recognize-digital-payment-scams/index.html','articles/ai-agents-vs-chatbots/index.html','articles/password-managers-and-passkeys/index.html']){
+  if(!fs.readFileSync(path.join(directory,route),'utf8').includes(voicePath))errors.push('Voice scam guide link missing: '+route);
+}
+for(const file of ['rss.xml','sitemap-0.xml']){
+  if(!fs.readFileSync(path.join(directory,file),'utf8').includes('https://techmintai.com'+voicePath))errors.push('Voice scam guide discovery missing: '+file);
+}
+
 if (errors.length) {
   console.error('Audit failed:\n'+errors.join('\n'));
   process.exit(1);

@@ -537,6 +537,121 @@ export const articles: Article[] = [
         "url": "https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues"
       }
     ]
+  },
+  {
+    "slug": "how-to-spot-ai-voice-scams",
+    "title": "How to Spot AI Voice Scams Before Sending Money",
+    "seoTitle": "How to Spot AI Voice Scams Before Sending Money",
+    "category": "fintech",
+    "date": "2026-11-30",
+    "readingMinutes": 5,
+    "excerpt": "A familiar voice is not proof of identity. Learn how to verify urgent calls, avoid AI voice payment scams and report fraud in the US or UK.",
+    "takeaways": [
+      "A convincing voice or familiar caller ID does not establish who is calling.",
+      "End a suspicious call and contact the person through a number you already know. Verify the payment separately.",
+      "If money has already been sent, contact your payment provider immediately and report the fraud through the appropriate official channel."
+    ],
+    "blocks": [
+      {
+        "heading": "Can you tell whether a familiar voice is AI-generated?",
+        "paragraphs": [
+          "Not reliably by listening alone. A voice-cloning scam uses synthetic speech to impersonate someone you recognize, often to make an unexpected request for money seem believable. The US Federal Trade Commission (FTC) warns that recordings shared online can be used to imitate a relative's voice. A genuine-sounding call is therefore not enough to establish identity.",
+          "Unusual pronunciation, strange timing or poor sound quality may be clues, but ordinary telephone calls can have these problems too. Treat the identity and the requested payment as two separate things to verify, even if the conversation sounds completely normal."
+        ]
+      },
+      {
+        "heading": "Three scenarios to recognize",
+        "paragraphs": [
+          "The following examples are hypothetical, not reports of individual cases. In each, the safest response is to verify through an independent channel rather than trying to identify the technology used.",
+          "Family emergency: A voice that sounds like your sister says she urgently needs money. Instead of transferring funds during the call, contact her using her usual number or ask a trusted relative to check on her.",
+          "Workplace request: A voice message that resembles your manager asks for an exceptional payment. Follow your organisation's existing approval process and independently confirm the instruction before changing any payment details.",
+          "Bank impersonation: A caller claims your savings are at risk and asks you to move them elsewhere. End the call, open your bank's official app or use the contact details on your card, and ask whether there is a genuine issue. Never move money solely because an unexpected caller says it is necessary."
+        ]
+      },
+      {
+        "heading": "Warning signs of an AI voice payment scam",
+        "paragraphs": [
+          "The UK police Report Fraud service describes phone impersonation, including AI-generated voices and misleading caller-number displays. Focus on the behaviour of the caller rather than whether the audio sounds artificial."
+        ],
+        "bullets": [
+          "You are told there is no time to check the request.",
+          "The caller discourages you from speaking to anyone else.",
+          "You are asked to bypass your normal payment or approval procedure.",
+          "The caller asks for a password, one-time verification code or access to your device.",
+          "You are given unfamiliar payment details or pressured to use a particular payment method."
+        ]
+      },
+      {
+        "heading": "A verification routine you can use immediately",
+        "paragraphs": [
+          "The FTC's family-emergency guidance recommends reaching the supposed caller through contact information you already trust. Use the following routine before making an unusual payment."
+        ],
+        "bullets": [
+          "End the incoming call. Do not use the callback number supplied by the caller.",
+          "Find the person's saved number or an organisation's verified contact details yourself.",
+          "Confirm the situation independently. If the person is unavailable, speak to another trusted person instead of sending money on the strength of the original call.",
+          "Check the recipient, destination and amount in your own banking or payment app. Follow established approval procedures for business payments.",
+          "If you cannot verify the request, do not authorize the transaction. If there appears to be a genuine immediate danger, contact local emergency services independently."
+        ]
+      },
+      {
+        "heading": "Prepare your family or team before a suspicious call",
+        "paragraphs": [
+          "Agree on a private family phrase that can help establish identity; UK Report Fraud recommends this precaution. Do not publish it or use a phrase that can be discovered through social media. A phrase is an additional check, not a substitute for an independent callback.",
+          "For workplaces, maintain a current contact list and require a separate approval for unusual payments or changes to supplier bank details. Practice the process with your team so nobody feels pressured to make an exception simply because a voice sounds senior or familiar.",
+          "UK Finance's Take Five campaign also encourages reviewing what personal information is visible online. Limit unnecessary public exposure of personal details, and secure accounts with unique passwords and available additional authentication."
+        ]
+      },
+      {
+        "heading": "What to do if you have already sent money",
+        "paragraphs": [
+          "Contact your bank, card issuer or payment service promptly through its official support channel. Explain that you suspect impersonation fraud and ask whether it can stop or recover the payment. Recovery is not guaranteed and depends on the payment method and circumstances. Keep transaction references, messages and call details for investigators.",
+          "If you disclosed account credentials, secure the affected accounts from a trusted device and ask the provider for assistance. Be cautious about unsolicited offers to recover your money for a fee."
+        ]
+      },
+      {
+        "heading": "Where to report AI voice scams in the US and UK",
+        "paragraphs": [
+          "United States: use the FTC's ReportFraud.ftc.gov reporting service. Its consumer guidance also explains steps for different payment methods and compromised personal information.",
+          "United Kingdom: Report Fraud accepts fraud reports relating to England, Wales and Northern Ireland at reportfraud.police.uk. If you live in Scotland or the crime occurred there, its reporting guidance directs you to Police Scotland on 101. In an immediate emergency in the UK, call 999.",
+          "The reporting route does not replace contacting your bank or payment provider quickly. These reporting instructions were checked against the official sources listed below on November 30, 2026."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "US FTC — AI and family emergency schemes (March 2023)",
+        "url": "https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes"
+      },
+      {
+        "label": "US FTC — Family emergency scams and independent verification",
+        "url": "https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money"
+      },
+      {
+        "label": "US FTC — What to do if you were scammed",
+        "url": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+      },
+      {
+        "label": "US FTC — Refund and recovery scams",
+        "url": "https://consumer.ftc.gov/articles/refund-and-recovery-scams"
+      },
+      {
+        "label": "UK Report Fraud — Vishing and AI voice cloning",
+        "url": "https://www.reportfraud.police.uk/vishing/"
+      },
+      {
+        "label": "UK Report Fraud — Reporting fraud and cyber crime",
+        "url": "https://www.reportfraud.police.uk/reporting-a-fraud/"
+      },
+      {
+        "label": "UK Finance Take Five — Online scams and AI impersonation",
+        "url": "https://www.takefive-stopfraud.org.uk/protect-yourself/online-scams/"
+      },
+      {
+        "label": "Police Scotland — Non-emergency reporting",
+        "url": "https://www.scotland.police.uk/contact-us/non-emergencies/"
+      }
+    ]
   }
 ];
 export const byCategory = (category: string) => articles.filter((article) => article.category === category);
