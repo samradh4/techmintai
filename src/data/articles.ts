@@ -652,6 +652,206 @@ export const articles: Article[] = [
         "url": "https://www.scotland.police.uk/contact-us/non-emergencies/"
       }
     ]
+  },
+  {
+    "slug": "why-stablecoins-lose-their-peg",
+    "title": "Why Do Stablecoins Lose Their Peg? Depegging Explained",
+    "seoTitle": "Why Do Stablecoins Lose Their Peg? | TechMintAI",
+    "category": "fintech",
+    "date": "2026-12-01",
+    "readingMinutes": 6,
+    "excerpt": "Learn why a stablecoin can trade below or above its target price, how redemption and liquidity matter, and why a return to $1 is not guaranteed.",
+    "takeaways": [
+      "A stablecoin peg is a target, not a promise that every trade will execute at that price.",
+      "Reserve uncertainty, redemption restrictions and thin market liquidity can undermine a peg.",
+      "A temporary market-price discount does not alone prove insolvency; a return to the peg is not guaranteed."
+    ],
+    "blocks": [
+      {
+        "heading": "What does it mean when a stablecoin depegs?",
+        "paragraphs": [
+          "A dollar-pegged stablecoin is designed to track one US dollar per token. Depegging means that its market price moves away from that reference price. The deviation can be above or below $1, small or large, and short-lived or persistent.",
+          "For example, if a token trades at $0.97, it is trading 3% below its $1 target. That price is an observation about a particular market at a particular moment. It does not, on its own, establish the value of the issuer's reserves or what an eligible holder would receive through direct redemption."
+        ]
+      },
+      {
+        "heading": "How redemption and arbitrage can support a peg",
+        "paragraphs": [
+          "For a reserve-backed token, an issuer may allow eligible customers to exchange tokens for the reference currency under specified terms. If a token trades below $1 and eligible participants can redeem it at $1, they may have an incentive to purchase discounted tokens and redeem them. Their purchases can help narrow the gap.",
+          "This mechanism is not automatic. Redemption eligibility, minimum amounts, processing times, fees, banking hours, market access and the perceived risk of delayed or failed redemption can affect whether the trade is possible. Buying a token on an exchange does not necessarily give the buyer the same direct redemption rights as an issuer's approved customer."
+        ]
+      },
+      {
+        "heading": "Five reasons the peg can break",
+        "paragraphs": [
+          "Different designs have different failure modes. The following mechanisms are general explanations, not findings about a named token."
+        ],
+        "bullets": [
+          "Reserve uncertainty: doubts about asset quality, availability or completeness may weaken confidence in redemption.",
+          "A redemption bottleneck: banking disruptions, operational problems or limits may slow the exchange of tokens for currency.",
+          "Thin liquidity: a rush to sell can exhaust available buyers on a trading venue, pushing its price away from the target.",
+          "Collateral losses: crypto-backed designs can face rapid changes in collateral values and liquidation pressure.",
+          "Weak stabilization incentives: designs relying on algorithmic mechanisms or linked tokens may lose their ability to absorb selling pressure when market confidence deteriorates."
+        ]
+      },
+      {
+        "heading": "A worked example: 1,000 tokens at $0.97",
+        "paragraphs": [
+          "Suppose a person holds 1,000 dollar-pegged tokens. At the intended peg, their reference value is $1,000. At a quoted market price of $0.97, their indicative value is $970, a $30 difference before any fees or price impact.",
+          "If the token later trades at $1 again, the indicative value returns to $1,000. If the price falls further, the indicative value declines. Neither outcome is guaranteed. Selling 1,000 tokens might produce less than the quoted value if available liquidity is insufficient.",
+          "For a UK reader, the pound value also depends on the dollar-to-pound exchange rate and conversion costs. A stable dollar price does not guarantee a stable sterling value."
+        ]
+      },
+      {
+        "heading": "Does a depeg mean the issuer has failed?",
+        "paragraphs": [
+          "Not necessarily. A temporary trading discount on one exchange may reflect local liquidity or a disruption unrelated to the total backing of the token. Compare like-for-like markets and distinguish a quoted market price from the issuer's redemption terms.",
+          "Persistent discounts, unavailable redemption and uncertainty about reserves can indicate more serious stress. Even a published reserve report has a reporting date and scope; it is not a guarantee that redemption will remain available under every future circumstance."
+        ]
+      },
+      {
+        "heading": "What information matters during a depeg?",
+        "paragraphs": [
+          "Avoid treating a lower price as a guaranteed opportunity or assuming a social-media post is an official notice. The information needed depends on the specific token, venue, jurisdiction and custody arrangement."
+        ],
+        "bullets": [
+          "Identify the token and its actual issuer or collateral mechanism.",
+          "Compare market prices across appropriate venues and check the time of each quote.",
+          "Read current official reserve disclosures and redemption eligibility, including any restrictions.",
+          "Distinguish network congestion, exchange withdrawals and issuer-level redemption problems.",
+          "Remember that holding a token through a custodian introduces separate custody and counterparty risks."
+        ]
+      },
+      {
+        "heading": "The bottom line",
+        "paragraphs": [
+          "A peg can be supported by reserves, collateral, redemption arrangements and market incentives, but it can fail when those mechanisms are impaired. A token designed to track a currency is not equivalent to a guaranteed bank balance. This explanation does not recommend buying, selling or trading any particular stablecoin."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Circle — USDC issuer information and disclosures",
+        "url": "https://www.circle.com/usdc"
+      },
+      {
+        "label": "Tether — reserve transparency information",
+        "url": "https://tether.to/en/transparency/"
+      },
+      {
+        "label": "Bank for International Settlements — research and publications",
+        "url": "https://www.bis.org/"
+      },
+      {
+        "label": "U.S. SEC — EDGAR company filings",
+        "url": "https://www.sec.gov/edgar/search/"
+      },
+      {
+        "label": "Bank of England — research and policy information",
+        "url": "https://www.bankofengland.co.uk/"
+      }
+    ]
+  },
+  {
+    "slug": "how-stablecoin-issuers-make-money",
+    "title": "How Do Stablecoin Issuers Make Money? The Business Model Explained",
+    "seoTitle": "How Do Stablecoin Issuers Make Money? | TechMintAI",
+    "category": "fintech",
+    "date": "2026-12-01",
+    "readingMinutes": 6,
+    "excerpt": "Understand how reserve-backed stablecoin issuers can earn interest and fees, with an illustrative revenue model and an explanation of costs and holder risks.",
+    "takeaways": [
+      "Some reserve-backed issuers can earn income on assets held against outstanding tokens.",
+      "Gross reserve income is not net profit, and income is sensitive to interest rates and the amount of reserves.",
+      "Holding a stablecoin does not automatically entitle a holder to the issuer's reserve income."
+    ],
+    "blocks": [
+      {
+        "heading": "Where does stablecoin issuer revenue come from?",
+        "paragraphs": [
+          "A reserve-backed stablecoin issuer can receive funds when it issues tokens to eligible customers, holding assets against the corresponding outstanding tokens. Depending on the product structure, those reserve assets may generate interest or other investment income.",
+          "An issuer's business model may also include service, issuance or redemption fees, where applicable, and related infrastructure services. The exact revenue mix differs by company and product. A stablecoin using crypto collateral or algorithmic mechanisms should not be assumed to follow this same business model."
+        ]
+      },
+      {
+        "heading": "How reserve income works",
+        "paragraphs": [
+          "Imagine an issuer that receives $100 from an eligible customer and issues 100 tokens with a target value of $1 each. In a simplified fully backed model, that $100 is held in reserve assets rather than being treated as $100 of sales revenue. The issuer must account for its outstanding obligations according to the applicable structure and rules.",
+          "If permitted reserve assets earn interest, the interest can contribute to issuer income. When an eligible customer redeems tokens, funds leave the reserve and the corresponding tokens are removed from circulation under the issuer's process. The actual timing, assets and rights depend on the issuer's terms.",
+          "The principal backing outstanding tokens is not the same thing as profit. This distinction is essential when reading an issuer's accounts."
+        ]
+      },
+      {
+        "heading": "A hypothetical $100 million reserve example",
+        "paragraphs": [
+          "Assume average interest-bearing reserves of $100 million throughout one year, a constant gross annual yield of 4%, and no changes in outstanding token supply. The simple estimate of annual gross reserve income is $100 million multiplied by 4%, or $4 million.",
+          "If the assumed yield falls to 2%, the same reserves produce $2 million of estimated annual gross reserve income. If the average interest-bearing reserves instead fall to $50 million at the original 4% yield, gross income is also $2 million.",
+          "These numbers are invented solely to illustrate the arithmetic. They are not actual issuer financial results, current interest rates, a revenue forecast or an investment return. They omit compounding, asset price changes, taxes and timing differences."
+        ]
+      },
+      {
+        "heading": "Why gross revenue is not profit",
+        "paragraphs": [
+          "Issuing and servicing a token can involve significant expenses. An issuer may have distribution or revenue-sharing agreements, reserve management fees, banking and custody costs, technology infrastructure, security, compliance, staffing and other operating costs.",
+          "For illustration only, subtract $1.5 million of assumed annual operating and distribution costs from the $4 million gross-income scenario. That leaves $2.5 million before other expenses and taxes, not necessarily accounting net profit. Actual classifications and costs need to be read in the issuer's financial statements."
+        ]
+      },
+      {
+        "heading": "Do stablecoin holders receive the reserve interest?",
+        "paragraphs": [
+          "Not automatically. A token's objective of tracking $1 is separate from the question of who receives income earned on reserve assets. Some products or third-party services may offer rewards or returns under distinct terms, but these can involve additional counterparties, eligibility conditions and risks.",
+          "A holder should not confuse the issuer's reserve yield with a bank savings interest rate or infer a guaranteed personal return from an issuer's revenue model. For UK readers, a dollar-linked token also introduces exchange-rate exposure when measured in pounds."
+        ]
+      },
+      {
+        "heading": "How interest rates and token supply affect the business",
+        "paragraphs": [
+          "All else equal, a larger average balance of interest-bearing reserve assets or a higher realized yield can increase gross reserve income. A lower yield or smaller reserve balance can reduce it. The relationship is not necessarily linear in a real business, because the mix of assets, their maturity, liquidity requirements and expenses can change.",
+          "Issuer incentives are not a reason to assume that reserve quality is adequate. Assets that earn more income can have different liquidity or credit risks. Redemption capacity and the suitability of the reserve structure matter independently of profitability."
+        ]
+      },
+      {
+        "heading": "How to read an issuer's financial disclosures",
+        "paragraphs": [
+          "To assess a particular business, use its current official disclosures and financial filings, where available. A point-in-time reserve statement and an income statement answer different questions."
+        ],
+        "bullets": [
+          "Check the date, scope and nature of the reserve disclosure; distinguish it from audited financial statements.",
+          "Identify average reserve balances, asset composition and the basis on which income is reported.",
+          "Separate reserve income, fees, distribution costs and other expenses.",
+          "Check actual redemption terms rather than assuming every holder has direct access.",
+          "Avoid comparing issuers using gross revenue alone or treating reserves as free cash available for profit."
+        ]
+      },
+      {
+        "heading": "The bottom line",
+        "paragraphs": [
+          "Reserve-backed stablecoin issuers can have a financial-infrastructure business model that earns income on eligible reserve assets and other services. Profit depends on costs, rates, scale, product terms and regulatory constraints. A profitable issuer does not make its tokens risk-free, and this article does not recommend any token or investment."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Circle — USDC issuer information and disclosures",
+        "url": "https://www.circle.com/usdc"
+      },
+      {
+        "label": "Tether — reserve transparency information",
+        "url": "https://tether.to/en/transparency/"
+      },
+      {
+        "label": "Bank for International Settlements — research and publications",
+        "url": "https://www.bis.org/"
+      },
+      {
+        "label": "U.S. SEC — EDGAR company filings",
+        "url": "https://www.sec.gov/edgar/search/"
+      },
+      {
+        "label": "Bank of England — research and policy information",
+        "url": "https://www.bankofengland.co.uk/"
+      }
+    ]
   }
 ];
 export const byCategory = (category: string) => articles.filter((article) => article.category === category);
