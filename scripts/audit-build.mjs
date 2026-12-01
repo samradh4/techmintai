@@ -205,6 +205,25 @@ for(const file of ['rss.xml','sitemap-0.xml']){
   if(!fs.readFileSync(path.join(directory,file),'utf8').includes('https://techmintai.com'+voicePath))errors.push('Voice scam guide discovery missing: '+file);
 }
 
+
+const stablecoinSlugs=['what-are-stablecoins-usdt-usdc','why-stablecoins-lose-their-peg','how-stablecoin-issuers-make-money'];
+for (const slug of stablecoinSlugs) {
+  const html=fs.readFileSync(path.join(directory,'articles',slug,'index.html'),'utf8');
+  for (const related of stablecoinSlugs.filter(s=>s!==slug)) {
+    if(!html.includes('href="/articles/'+related+'/"')) errors.push('Missing stablecoin cluster link: '+slug+' to '+related);
+  }
+}
+for(const [slug,terms] of [
+  ['why-stablecoins-lose-their-peg',['Why Do Stablecoins Lose Their Peg?','1,000 tokens at $0.97','return to the peg is not guaranteed']],
+  ['how-stablecoin-issuers-make-money',['How Do Stablecoin Issuers Make Money?','$100 million reserve example','not necessarily accounting net profit']]
+]){
+  const route='/articles/'+slug+'/';
+  const html=fs.readFileSync(path.join(directory,'articles',slug,'index.html'),'utf8');
+  for(const term of terms)if(!html.includes(term))errors.push('Missing stablecoin guide content: '+term);
+  for(const page of ['index.html','guides/index.html','category/fintech/index.html','sitemap-0.xml','rss.xml']){
+    if(!fs.readFileSync(path.join(directory,page),'utf8').includes(route))errors.push('Missing stablecoin discovery: '+page+' '+slug);
+  }
+}
 if (errors.length) {
   console.error('Audit failed:\n'+errors.join('\n'));
   process.exit(1);
