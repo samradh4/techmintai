@@ -161,6 +161,10 @@ const jsonLd = [
               does not mean they reviewed this article.
             </p>
 
+            {['why-stablecoins-lose-their-peg','how-stablecoin-issuers-make-money'].includes(article.slug) && (
+              <p>These are reference resources for further reading, not a live-verified assessment of any issuer. The external pages were not independently rechecked for this publication. All numerical examples are hypothetical; no current issuer balances, rates or redemption terms are asserted.</p>
+            )}
+
             <ul class="source-list">
               {article.sources.map(source => (
                 <li>
