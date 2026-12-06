@@ -262,6 +262,27 @@ for(const file of pages.filter(f=>f.includes('/articles/')&&f.endsWith('/index.h
   if(!html.includes('External reference pages were not independently rechecked in this revision'))errors.push('Missing source-review limitation: '+file);
 }
 
+
+// Validate default numeric fields against the generated HTML step/min/max attributes.
+// The arithmetic harness alone cannot detect invalid default input values.
+for(const slug of ['compound-interest','monthly-investment','loan-payment','savings-goal','investment-fees','ai-api-cost']){
+  const html=fs.readFileSync(path.join(directory,'tools',slug,'index.html'),'utf8');
+  const fields=[...html.matchAll(/<input\b[^>]*>/g)].map(m=>m[0]).filter(tag=>/\btype="number"/.test(tag));
+  if(!fields.length)errors.push('No numeric inputs: '+slug);
+  for(const tag of fields){
+    const attr=name=>tag.match(new RegExp('\\b'+name+'="([^"]*)"'))?.[1];
+    const name=attr('name'),value=Number(attr('value')),min=Number(attr('min')),max=Number(attr('max')),step=attr('step');
+    if(!Number.isFinite(value)||!Number.isFinite(min)||!Number.isFinite(max)||value<min||value>max)errors.push('Invalid default range: '+slug+'/'+name);
+    if(step!=='any'){
+      const n=Number(step||1),steps=(value-min)/n;
+      if(!Number.isFinite(steps)||n<=0||Math.abs(steps-Math.round(steps))>1e-7)errors.push('Default step mismatch: '+slug+'/'+name);
+    }
+    if(name==='years'&&(min!==0.5||step!=='0.5'))errors.push('Year selector must align to six-month increments: '+slug);
+  }
+}
+const sellerRecord=fs.readFileSync(path.join(directory,'ads.txt'),'utf8').trim();
+if(sellerRecord!=='google.com, pub-7796936600916162, DIRECT, f08c47fec0942fa0')errors.push('ads.txt does not match site ownership publisher');
+
 if (errors.length) {
   console.error('Audit failed:\n'+errors.join('\n'));
   process.exit(1);
