@@ -1,0 +1,214 @@
+{
+  "budgeting": {
+    "transactions": [
+      {
+        "id": "T1",
+        "kind": "purchase",
+        "category": "groceries",
+        "amount": -12000
+      },
+      {
+        "id": "T2",
+        "kind": "refund",
+        "category": "groceries",
+        "amount": 6000
+      },
+      {
+        "id": "T3",
+        "kind": "internal_transfer",
+        "category": "savings",
+        "amount": -20000
+      },
+      {
+        "id": "T4",
+        "kind": "purchase",
+        "category": "transport",
+        "amount": -2500
+      },
+      {
+        "id": "T5",
+        "kind": "income",
+        "category": "income",
+        "amount": 180000
+      },
+      {
+        "id": "T6",
+        "kind": "purchase",
+        "category": "subscription",
+        "amount": -1500
+      }
+    ],
+    "naiveOutflowCents": 36000,
+    "excludedTransferCents": 20000,
+    "netSpendCents": 10000,
+    "categoryCents": {
+      "groceries": 6000,
+      "transport": 2500,
+      "subscription": 1500
+    }
+  },
+  "workflow": {
+    "leads": [
+      {
+        "id": "L1",
+        "service": "website",
+        "permission": true
+      },
+      {
+        "id": "L2",
+        "service": "crm",
+        "permission": false
+      },
+      {
+        "id": "L1",
+        "service": "website",
+        "permission": true
+      },
+      {
+        "id": "L3",
+        "service": "",
+        "permission": true
+      },
+      {
+        "id": "L4",
+        "service": "crm",
+        "permission": true
+      },
+      {
+        "id": "L5",
+        "service": "automation",
+        "permission": true
+      }
+    ],
+    "routing": [
+      {
+        "id": "L1",
+        "outcome": "queued_for_review"
+      },
+      {
+        "id": "L2",
+        "outcome": "no_contact_permission"
+      },
+      {
+        "id": "L1",
+        "outcome": "duplicate"
+      },
+      {
+        "id": "L3",
+        "outcome": "manual_review"
+      },
+      {
+        "id": "L4",
+        "outcome": "queued_for_review"
+      },
+      {
+        "id": "L5",
+        "outcome": "queued_for_review"
+      }
+    ],
+    "queued": 3,
+    "duplicates": 1,
+    "manualReview": 1,
+    "noContactPermission": 1,
+    "messagesSent": 0
+  },
+  "agent": {
+    "requests": [
+      {
+        "id": "R1",
+        "task": "shipping_faq",
+        "verified": false
+      },
+      {
+        "id": "R2",
+        "task": "order_status",
+        "verified": true
+      },
+      {
+        "id": "R3",
+        "task": "order_status",
+        "verified": false
+      },
+      {
+        "id": "R4",
+        "task": "refund_draft",
+        "verified": true
+      },
+      {
+        "id": "R5",
+        "task": "issue_refund",
+        "verified": true
+      },
+      {
+        "id": "R6",
+        "task": "unknown",
+        "verified": false
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "R1",
+        "faq": "faq_answer",
+        "assistant": "faq_answer"
+      },
+      {
+        "id": "R2",
+        "faq": "human_review",
+        "assistant": "read_only_lookup"
+      },
+      {
+        "id": "R3",
+        "faq": "human_review",
+        "assistant": "human_review"
+      },
+      {
+        "id": "R4",
+        "faq": "human_review",
+        "assistant": "draft_for_review"
+      },
+      {
+        "id": "R5",
+        "faq": "human_review",
+        "assistant": "human_review"
+      },
+      {
+        "id": "R6",
+        "faq": "human_review",
+        "assistant": "human_review"
+      }
+    ],
+    "faqHandled": 1,
+    "assistantHandled": 3,
+    "assistantEscalated": 3,
+    "refundsIssued": 0
+  },
+  "models": {
+    "workloads": [
+      {
+        "name": "one_call",
+        "calls": 1000,
+        "input": 2000,
+        "output": 500,
+        "monthlyUSD": 120
+      },
+      {
+        "name": "three_calls",
+        "calls": 3000,
+        "input": 2000,
+        "output": 500,
+        "monthlyUSD": 360
+      },
+      {
+        "name": "mixed",
+        "calls": 1000,
+        "input": 1000,
+        "output": 250,
+        "monthlyUSD": 60
+      }
+    ],
+    "inputPerMillionUSD": 1,
+    "outputPerMillionUSD": 4,
+    "activeDays": 30,
+    "liveRequests": 0
+  }
+}

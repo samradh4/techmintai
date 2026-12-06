@@ -15,6 +15,7 @@ export function getStaticPaths(){
 const { article } = Astro.props as { article: Article };
 const cat = categories.find(c => c.slug === article.category)!;
 const url = canonical(`/articles/${article.slug}/`);
+const hasLab = ['ai-budgeting-apps-guide','ai-agents-vs-chatbots','automate-small-business-workflows','what-is-vibe-coding','how-to-calculate-ai-api-costs'].includes(article.slug);
 
 const published = new Date(`${article.date}T12:00:00Z`)
   .toLocaleDateString('en-US', {
@@ -149,6 +150,22 @@ const jsonLd = [
             </section>
           ))}
 
+          {hasLab && (
+            <section aria-labelledby="lab-resources-heading">
+              <h2 id="lab-resources-heading">Reproduce the educational lab</h2>
+              <p>The local Node.js script uses fictional inputs and explicit rules. It makes no AI API calls, accesses no bank accounts and sends no messages. Run it with Node.js 22 or newer and compare its output with the saved results. These fixtures are published to make the example inspectable, not to claim a real-world performance benchmark.</p>
+              <p><a href="/resources/techmintai-workflow-lab.mjs" download>Download the runnable lab (JavaScript)</a> · <a href="/resources/techmintai-workflow-lab-results.json" download>Download the exact output (JSON)</a></p>
+            </section>
+          )}
+          {article.slug === 'zero-based-budget-guide' && (
+            <section aria-labelledby="budget-resource-heading">
+              <h2 id="budget-resource-heading">Editable budget example</h2>
+              <p><a href="/resources/zero-based-budget-example.csv" download>Download the sample budget (CSV)</a>. Open it in a spreadsheet, replace the fictional allocations and sum each column. No account is required; the file contains illustrative amounts, not personal information.</p>
+            </section>
+          )}
+          {article.slug === 'compound-interest-explained' && <p>Reproduce the monthly-compounding calculation using our <a href="/tools/compound-interest/">compound interest calculator</a>.</p>}
+          {article.slug === 'build-an-emergency-fund' && <p>Estimate monthly deposits with our <a href="/tools/savings-goal/">savings goal calculator</a>, using your own assumptions.</p>}
+          {article.slug === 'apr-vs-apy-explained' && <p>Compare the nominal-rate examples with the <a href="/tools/compound-interest/">compound interest calculator</a> and <a href="/tools/loan-payment/">loan payment calculator</a>. Neither substitutes for a lender's disclosure.</p>}
           <section aria-labelledby="sources-heading">
             <h2 id="sources-heading">
               Sources and further reading
@@ -161,8 +178,9 @@ const jsonLd = [
               does not mean they reviewed this article.
             </p>
 
-            {['why-stablecoins-lose-their-peg','how-stablecoin-issuers-make-money'].includes(article.slug) && (
-              <p>These are reference resources for further reading, not a live-verified assessment of any issuer. The external pages were not independently rechecked for this publication. All numerical examples are hypothetical; no current issuer balances, rates or redemption terms are asserted.</p>
+            <p>Editorial review note (December 6, 2026): the examples and article structure were reviewed internally. External reference pages were not independently rechecked in this revision. The links below are starting points for verification; consult the current official documents before relying on time-sensitive information.</p>
+            {['what-are-stablecoins-usdt-usdc','why-stablecoins-lose-their-peg','how-stablecoin-issuers-make-money'].includes(article.slug) && (
+              <p>These resources are not a live-verified assessment of any issuer. All numerical examples are hypothetical; no current issuer balances, rates or redemption terms are asserted.</p>
             )}
 
             <ul class="source-list">

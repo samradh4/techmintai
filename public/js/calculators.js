@@ -8,6 +8,7 @@ if(form){
     for(const [label,val] of items){const col=document.createElement('div'),b=document.createElement('b'),span=document.createElement('span');b.textContent=format(val,currency);span.textContent=label;col.append(b,span);wrap.append(col);}
     output.replaceChildren(wrap);
   };
+  const loanMoney=(num,ccy)=>new Intl.NumberFormat('en-US',{style:'currency',currency:ccy,minimumFractionDigits:2,maximumFractionDigits:2}).format(num);
   const apiMoney=(num,ccy)=>{
     const format=new Intl.NumberFormat('en-US',{style:'currency',currency:ccy,minimumFractionDigits:2,maximumFractionDigits:8});
     return num>0&&num<1e-8?'Less than '+format.format(1e-8):format.format(num);
@@ -56,7 +57,7 @@ if(form){
       items=[['Fund A projected value',fundA],['Fund B projected value',fundB],['Difference: A minus B',fundA-fundB]];
     }
     if(items.some(x=>!Number.isFinite(x[1])||Math.abs(x[1])>1e16)){error.hidden=false;error.textContent='This combination gives an impractically large result. Please use smaller inputs.';output.replaceChildren();return;}
-    render(items,currency);
+    render(items,currency,typ==='loan-payment'?loanMoney:money);
   };
   form.addEventListener('submit',e=>{e.preventDefault();calc();});
   calc();

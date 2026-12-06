@@ -14,7 +14,7 @@ export const categories = [
   { slug: 'software', name: 'Software', description: 'Choose better tools and simplify workflows.' },
 ];
 export const tools = [
-  {slug:'compound-interest',name:'Compound Interest Calculator',description:'Estimate how savings grow with annual compounding and monthly contributions.',emoji:'↗'},
+  {slug:'compound-interest',name:'Compound Interest Calculator',description:'Estimate how savings grow with monthly compounding and end-of-month contributions.',emoji:'↗'},
   {slug:'monthly-investment',name:'Monthly Investment Calculator',description:'Project long-term savings from recurring monthly contributions.',emoji:'◷'},
   {slug:'loan-payment',name:'Loan Payment Calculator',description:'Estimate fixed monthly loan payments, interest and repayment totals.',emoji:'▤'},
   {slug:'savings-goal',name:'Savings Goal Calculator',description:'Estimate the monthly deposit needed to reach a future target.',emoji:'◎'},

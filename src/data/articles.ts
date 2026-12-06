@@ -5,9 +5,9 @@ export type Article = {
   sources: {label:string; url:string}[];
 };
 const date = '2026-11-13';
-export const articles: Article[] = [
+const articleEntries: Article[] = [
   {
-    slug:'compound-interest-explained', seoTitle: "Compound Interest Explained | TechMintAI", title:'Compound Interest Explained: How Small Contributions Grow Over Time', category:'finance', date, readingMinutes:7, featured:true,
+    slug:'compound-interest-explained', seoTitle: "Compound Interest Explained | TechMintAI", title:'Compound Interest Explained: How Small Contributions Grow Over Time', category:'finance', date, modifiedDate:'2026-12-06', readingMinutes:7, featured:true,
     excerpt:'Learn the difference between simple and compound interest, see an example, and understand what a calculator can and cannot predict.',
     takeaways:['Compound interest earns returns on both your starting balance and previously earned interest.','How often interest compounds, fees, contributions and time all affect results.','A calculator is an illustration, not a promise of future returns.'],
     blocks:[
@@ -16,11 +16,12 @@ export const articles: Article[] = [
       {heading:'Why the time horizon matters',paragraphs:['An extra year can produce a larger dollar increase than an earlier year because the balance is larger. Regular contributions also matter: adding money each month changes the result even if the rate is unchanged.','Consider comparing scenarios with a lower return, a higher return and a no-growth baseline. This reveals how much of the final total comes from your own contributions versus the assumed growth.']},
       {heading:'Common mistakes to avoid',paragraphs:['Do not assume a historical average is guaranteed. Compare nominal results with inflation, account fees and applicable tax rules. Also separate emergency savings, which may need quick access, from investments that can fluctuate in value.'],bullets:['Check whether interest is compounded daily, monthly or annually.','Use the same assumptions when comparing two calculators.','Do not treat the future-value estimate as an investment recommendation.']},
       {heading:'Try an example yourself',paragraphs:['Use the TechMintAI Compound Interest Calculator to change the starting balance, monthly contribution, interest rate and number of years. The result is illustrative and uses a simplified fixed-rate model.']},
+      {"heading":"Compare compounding conventions using the same deposit","paragraphs":["With $1,000, no extra deposits, and two years at a nominal annual rate of 5%, annual compounding produces $1,102.50; monthly compounding produces about $1,104.94. With zero interest the balance remains $1,000. The three amounts differ only because of the stated compounding assumptions. The TechMintAI calculator uses the monthly convention. Enter 1,000 as the starting amount, zero monthly contributions, 5 as the annual rate and 2 years to reproduce its rounded $1,105 result. If a bank quotes an effective annual yield rather than a nominal rate, do not divide that yield by 12 without conversion."]}
     ],
     sources:[{label:'U.S. Securities and Exchange Commission — Investor.gov',url:'https://www.investor.gov/'},{label:'Consumer Financial Protection Bureau — Consumer Tools',url:'https://www.consumerfinance.gov/consumer-tools/'}]
   },
   {
-    slug:'build-an-emergency-fund', seoTitle: "How to Build an Emergency Fund | TechMintAI", title:'How to Build an Emergency Fund Without Overcomplicating It', category:'finance', date, readingMinutes:6,
+    slug:'build-an-emergency-fund', seoTitle: "How to Build an Emergency Fund | TechMintAI", title:'How to Build an Emergency Fund Without Overcomplicating It', category:'finance', date, modifiedDate:'2026-12-06', readingMinutes:6,
     excerpt:'A straightforward system for setting a savings target, choosing where to keep it, and building a cash buffer over time.',
     takeaways:['Emergency savings are for unexpected, necessary expenses.','Start with a manageable milestone before trying to reach a longer-term reserve.','Keep the fund accessible and separate from everyday spending.'],
     blocks:[
@@ -29,10 +30,11 @@ export const articles: Article[] = [
       {heading:'Make saving automatic',paragraphs:['Move an amount you can sustain into a separate savings account each payday. A small automatic transfer removes some of the effort of deciding again every month. Add windfalls only when doing so fits your other priorities.','If your income changes, save a percentage of each payment rather than forcing a fixed amount in a low-income month. Review the plan quarterly and after major life changes.']},
       {heading:'Where should you keep it?',paragraphs:['Accessibility and capital protection generally matter more than chasing a high return for emergency cash. Check bank deposit protection in your country, withdrawal rules, fees, minimum balances and how quickly funds can be accessed.','An account with a promotional rate, withdrawal restrictions or delayed transfers can be less useful if you need the money immediately. Deposit-protection limits and eligibility differ by jurisdiction; verify the applicable official guarantee rather than assuming every account is fully insured. Avoid relying only on volatile investments for a short-notice emergency.']},
       {heading:'When you use the fund',paragraphs:['Withdraw only what the emergency requires, then restart small contributions to rebuild. A depleted fund is not a failure; being available when needed is exactly its purpose.']},
+      {"heading":"Two worked savings targets","paragraphs":["Household A has hypothetical essential monthly expenses of $1,500. Three months of expenses equal $4,500. With $900 already saved and a zero-interest assumption, reaching that target over 12 months requires $300 per month. Household B has variable income and essential costs of £1,200. A six-month illustrative reserve is £7,200; with £1,200 saved, a 24-month zero-interest plan requires £250 per month. These are examples of the arithmetic, not recommended reserve sizes. Compare the target against your actual available income and access needs."]}
     ], sources:[{label:'Consumer Financial Protection Bureau — Saving',url:'https://www.consumerfinance.gov/consumer-tools/'},{label:'Federal Deposit Insurance Corporation',url:'https://www.fdic.gov/'}]
   },
   {
-    slug:'etfs-vs-mutual-funds', seoTitle: "ETFs vs Mutual Funds: A Beginner Guide | TechMintAI", title:'ETFs vs Mutual Funds: What Actually Matters to Beginners?', category:'investing', date, readingMinutes:7,
+    slug:'etfs-vs-mutual-funds', seoTitle: "ETFs vs Mutual Funds: A Beginner Guide | TechMintAI", title:'ETFs vs Mutual Funds: What Actually Matters to Beginners?', category:'investing', date, modifiedDate:'2026-12-06', readingMinutes:7,
     excerpt:'Understand structure, costs, diversification and the practical differences between exchange-traded funds and mutual funds.',
     takeaways:['Both vehicles can hold diversified portfolios; the label alone does not determine risk.','Compare strategy, fees, taxes, trading mechanics and local rules.','Neither ETF nor mutual fund status guarantees positive returns.'],
     blocks:[
@@ -41,10 +43,11 @@ export const articles: Article[] = [
       {heading:'Costs are more than a headline fee',paragraphs:['The ongoing expense ratio is one piece of the cost. ETFs may involve bid-ask spreads and brokerage commissions; some mutual funds may have sales charges or account minimums. Local tax treatment can also affect the outcome.','When comparing two products, compare total costs for your expected investing frequency and holding period rather than assuming one category is always cheaper.']},
       {heading:'Taxes and currency vary by country',paragraphs:['Tax rules differ across jurisdictions and can change. An ETF listed abroad may introduce additional withholding, currency-conversion costs or reporting obligations. Cross-border investors should check locally applicable rules before acting.']},
       {heading:'A beginner’s checklist',paragraphs:['Know your goal, time horizon and ability to tolerate losses. Read the key investor document or prospectus. Check whether the fund is regulated where you live and consider independent licensed advice for personal decisions.'],bullets:['What index or mandate does the fund follow?','How much do all the fees and transaction costs add up to?','How has the strategy behaved in downturns?','Does the currency and tax treatment fit your situation?']},
+      {"heading":"Compare costs without changing the underlying assumptions","paragraphs":["Consider two hypothetical funds tracking the same index with identical starting balances of $10,000. Fund A has a 0.10% annual expense ratio, Fund B 0.50%. At that starting asset value, the rough first-year fund expense amounts are $10 and $50, respectively. If Fund A also costs $12 in annual platform or trading charges and Fund B costs $0, the simple comparison becomes $22 versus $50. Actual fund costs depend on changing asset values, trading frequency and product disclosures. This is not a comparison of actual funds; use the current fund documents and applicable local fee terminology."]}
     ], sources:[{label:'Investor.gov — Investment Products',url:'https://www.investor.gov/introduction-investing/investing-basics/investment-products'},{label:'FINRA — Investor Insights',url:'https://www.finra.org/investors'}]
   },
   {
-    slug:'ai-budgeting-apps-guide', seoTitle: "AI Budgeting Apps: Benefits and Risks | TechMintAI", title:'AI Budgeting Apps: What They Can Actually Do for Your Money', category:'ai', date, modifiedDate:'2026-11-27', readingMinutes:7, featured:true,
+    slug:'ai-budgeting-apps-guide', seoTitle: "AI Budgeting Apps: Benefits and Risks | TechMintAI", title:'AI Budgeting Apps: What They Can Actually Do for Your Money', category:'ai', date, modifiedDate:'2026-12-06', readingMinutes:7, featured:true,
     excerpt:'AI-powered budgeting can organize spending and flag patterns, but accuracy, privacy and human judgment still matter.',
     takeaways:['AI budgeting features are useful for categorization, summaries and pattern detection.','Automatic categories can be wrong; confirm important transactions yourself.','Never share banking passwords with an untrusted third-party app.'],
     blocks:[
@@ -53,10 +56,11 @@ export const articles: Article[] = [
       {heading:'Privacy questions to ask before connecting accounts',paragraphs:['Find out whether the app connects through a regulated financial-data provider or asks for sensitive credentials directly. Read what data the company collects, who receives it, how long it is retained and how to delete it.','Check whether transaction data may be used to train AI models and what opt-out controls exist. Assess who is permitted to access connected accounts, whether access can be revoked and what happens to previously collected information. The words “encrypted” or “AI secure” by themselves do not explain how data is handled.']},
       {heading:'How to evaluate a tool',paragraphs:['Try a small sample first. Compare automated classifications with real statements, correct mistakes, and evaluate whether the export and deletion features work. Avoid paying for vague promises when the features you need might be available without AI.'],bullets:['Clear pricing and cancellation terms.','Account connection and data deletion controls.','Reasonable accuracy for your own spending.','Easy export if you switch apps.']},
       {heading:'The sensible bottom line',paragraphs:['Treat AI as an assistant for organizing information, not as a financial adviser. It can help reveal patterns, but decisions about debt, saving and investing still require your goals and circumstances.']},
+      {"heading":"Reproduce a six-transaction budgeting test","paragraphs":["We ran a small deterministic transaction-classification script with fictional data, not an AI budgeting app or a connected bank account. The fixture includes a $120 grocery purchase, $60 refund, $200 transfer to savings, $25 transport purchase, $1,800 income and $15 subscription. A simple sum of all outgoing amounts gives $360. The script excludes the transfer and income and applies the refund to groceries, giving $100 net spending: $60 groceries, $25 transport and $15 subscriptions. The $260 difference shows why transaction classification matters.","The linked code and machine-readable output allow readers to reproduce the test with Node.js. This is a controlled demonstration of accounting rules, not evidence of any commercial app's accuracy. Test your own tool with fictional examples before connecting personal financial data."]}
     ], sources:[{label:'Consumer Financial Protection Bureau — Privacy and Data',url:'https://www.consumerfinance.gov/'},{label:'NIST — AI Risk Management Framework',url:'https://www.nist.gov/itl/ai-risk-management-framework'}]
   },
   {
-    slug:'ai-agents-vs-chatbots', seoTitle: "AI Agents vs Chatbots: Key Differences | TechMintAI", title:'AI Agents vs Chatbots: A Practical Guide for Small Teams', category:'ai', date, modifiedDate:'2026-11-27', readingMinutes:6,
+    slug:'ai-agents-vs-chatbots', seoTitle: "AI Agents vs Chatbots: Key Differences | TechMintAI", title:'AI Agents vs Chatbots: A Practical Guide for Small Teams', category:'ai', date, modifiedDate:'2026-12-06', readingMinutes:6,
     excerpt:'Learn where conversational assistants end and task-taking agents begin, including the guardrails a business should require.',
     takeaways:['A chatbot usually responds; an agent may take multi-step actions using tools.','The more an AI system can change, the more oversight and permissions it needs.','Start with a narrow, measurable workflow rather than full autonomy.'],
     blocks:[
@@ -65,10 +69,11 @@ export const articles: Article[] = [
       {heading:'Risks teams overlook',paragraphs:['An AI system can misunderstand a request, fabricate facts or follow malicious instructions hidden inside external content. Connecting it to email, payments or a customer database expands the impact of mistakes.','Limit permissions, keep audit logs, redact unnecessary personal information and require approval for high-impact actions. Treat messages and documents retrieved from outside the system as untrusted input; an instruction embedded in a customer email must not override the assistant’s operating rules. Test with bad inputs, incomplete records and unauthorized requests—not only ideal demos.']},
       {heading:'How to start safely',paragraphs:['Choose a repetitive, low-risk task with a clear success measure. Document the process, assemble approved knowledge sources, and deploy a read-only pilot before allowing changes to live systems.'],bullets:['Restrict accessible tools to the minimum necessary.','Use human approval for financial or customer-facing changes.','Track failures, escalation and data retention.','Create a straightforward off switch.']},
       {heading:'Measure outcomes, not novelty',paragraphs:['A useful system should save time or improve quality without introducing unacceptable errors. Compare against your existing process and stop if the costs of oversight outweigh the gains.']},
+      {"heading":"A reproducible permission-boundary demonstration","paragraphs":["We executed a six-request simulation comparing two deterministic policies: a FAQ-only assistant and a tool-enabled policy that can look up an order for an already-verified user or draft a refund for review. The requests were shipping FAQ, verified order status, unverified order status, verified refund draft, direct refund execution, and unknown request. The FAQ policy handled one request without escalation; the tool-enabled policy handled three allowed requests and escalated three. No refunds were issued.","The supplied code uses explicit rules rather than a language model, and the verification flags are fictional. It is a demonstration of permission boundaries, not a real AI accuracy, speed or customer satisfaction benchmark. Run the code to inspect every outcome before designing a real deployment."]}
     ], sources:[{label:'NIST — AI Risk Management Framework',url:'https://www.nist.gov/itl/ai-risk-management-framework'},{label:'OWASP — Large Language Model Applications',url:'https://owasp.org/www-project-top-10-for-large-language-model-applications/'}]
   },
   {
-    slug:'recognize-digital-payment-scams', seoTitle: "Verify a Digital Payment Request Before Sending Money", title:'How to Verify a Digital Payment Request and Avoid Scams', category:'fintech', date, modifiedDate:'2026-11-30', readingMinutes:10,
+    slug:'recognize-digital-payment-scams', seoTitle: "Verify a Digital Payment Request Before Sending Money", title:'How to Verify a Digital Payment Request and Avoid Scams', category:'fintech', date, modifiedDate:'2026-12-06', readingMinutes:10,
     excerpt:'Verify the recipient, payment details and request through a trusted channel before sending money. See a five-step checklist and realistic payment scam examples.',
     takeaways:['Independently verify the recipient and payment details using contact information you found yourself.','Unexpected digital-disbursement, refund or account-verification messages can be phishing attempts.','If you sent money or exposed login details, contact your provider immediately and report the incident through an official channel.'],
     blocks:[
@@ -79,11 +84,12 @@ export const articles: Article[] = [
       {heading:'Are QR codes, payment links and requests to receive money safe?',paragraphs:['A QR code or payment link is not automatically fraudulent, but it can direct you to a fraudulent site or payment destination. Check the destination and the action shown on your own device before approving anything. Do not assume that a screen asking you to authorize a transfer is necessary to receive a refund or incoming payment.','For an unfamiliar merchant, independently check its official domain and payment instructions. Screenshots of “successful payment” are not proof that funds reached your account; verify the transaction in your own financial app.']},
       {heading:'What to do if you already paid or shared details',paragraphs:['Contact your bank, card issuer or payment provider immediately using an official number or its app. Explain what happened and ask about freezing access, disputing an unauthorized transaction or possible recovery options. Your rights and the chance of recovering funds depend on the payment method, timing and local rules; do not assume that every transfer can be reversed.','If you entered a password or shared a one-time code, secure the affected account from a trusted device, change compromised credentials, revoke suspicious sessions and enable available multi-factor authentication. Keep messages, payment references, transaction IDs and relevant screenshots for the provider and authorities.','For US-related scams, the Federal Trade Commission provides consumer reporting guidance. In India, the National Cyber Crime Reporting Portal and helpline 1930 are available for reporting qualifying financial cybercrime. Follow the current instructions on official sites; do not trust recovery agents contacting you unsolicited.']},
       {heading:'Does a verified name or a secure-looking link prove a payment is safe?',paragraphs:['No. A displayed recipient name, a padlock icon or an apparently official email address is only one signal. A scammer can use a legitimate payment service or a fraudulent website with HTTPS. Some banks provide recipient-name checks; if yours does, review any mismatch or warning and independently verify the intended account. A matching name alone does not establish that the request is genuine.','If anything remains uncertain, do not authorize the transaction yet. Verification is especially important when the payment is large, irreversible or going to a new recipient.']},
+      {"heading":"A fictional invoice verification exercise","paragraphs":["Imagine an invoice for $2,400 arrives from an address you recognize, but the banking details have changed. The original supplier record and the new invoice disagree. A valid decision is to withhold approval, independently contact the supplier using the previously established number and confirm both the invoice and the new destination with the authorized contact. Record who confirmed the change and when. If you cannot verify it, keep the payment on hold and follow your organization's escalation procedure. This example does not rely on a real bank, supplier or transaction."]}
     ],
-    sources:[{label:'U.S. Federal Trade Commission — Consumer Advice',url:'https://consumer.ftc.gov/'},{label:'FTC — ReportFraud.gov',url:'https://reportfraud.ftc.gov/'},{label:'India — National Cyber Crime Reporting Portal',url:'https://cybercrime.gov.in/'}]
+    sources:[{label:'U.S. Federal Trade Commission — Consumer Advice',url:'https://consumer.ftc.gov/'},{label:'FTC — ReportFraud.ftc.gov',url:'https://reportfraud.ftc.gov/'},{label:'India — National Cyber Crime Reporting Portal',url:'https://cybercrime.gov.in/'}]
   },
   {
-    slug:'password-managers-and-passkeys', seoTitle: "Password Managers vs Passkeys: A Guide | TechMintAI", title:'Password Managers and Passkeys: A Simple Security Upgrade', category:'technology', date, readingMinutes:6,
+    slug:'password-managers-and-passkeys', seoTitle: "Password Managers vs Passkeys: A Guide | TechMintAI", title:'Password Managers and Passkeys: A Simple Security Upgrade', category:'technology', date, modifiedDate:'2026-12-06', readingMinutes:6,
     excerpt:'Understand strong passwords, passkeys, multi-factor authentication and how to avoid common account-security mistakes.',
     takeaways:['Unique passwords limit damage from credential reuse.','Passkeys can reduce phishing risk when implemented correctly.','Secure account recovery and strong device access remain important.'],
     blocks:[
@@ -92,10 +98,11 @@ export const articles: Article[] = [
       {heading:'Use multi-factor authentication',paragraphs:['Multi-factor authentication adds another step beyond a password. Where possible, prefer passkeys or authenticator-based methods over SMS codes, while recognising that the options vary by service.','Store recovery codes somewhere secure and separate from the device you use daily. Passkeys are generally phishing-resistant, but they do not make every account recovery path or device secure. Do not approve an unexpected sign-in prompt.']},
       {heading:'A weekend account-security checklist',paragraphs:['Start with email, banking, cloud storage and your main social accounts. These are often the keys to recovering other accounts.'],bullets:['Replace reused passwords with unique strong ones.','Enable MFA or passkeys on important accounts.','Review recovery phone numbers and email addresses.','Remove unknown logged-in sessions and unused app access.']},
       {heading:'Keep basics in place',paragraphs:['Even good credentials cannot protect an infected or stolen unlocked device. Keep operating systems up to date, use screen locks and remain alert to phishing attempts.']},
+      {"heading":"A passkey recovery rehearsal before relying on it","paragraphs":["Use a low-risk test account and an extra device you control. Confirm how the service enrolls a passkey, what identity checks it requires to add another credential, and which official recovery methods remain available. Check whether you can sign in on the second device using a supported method before removing any existing credential. Do not delete your only working sign-in method or intentionally lock yourself out of an important account. Record the service, device, method and whether recovery was actually possible. This is a proposed rehearsal, not a claim that we tested every passkey provider."]}
     ], sources:[{label:'CISA — Secure Our World',url:'https://www.cisa.gov/secure-our-world'},{label:'FIDO Alliance — Passkeys',url:'https://fidoalliance.org/passkeys/'}]
   },
   {
-    slug:'automate-small-business-workflows', seoTitle: "5 Small-Business Workflows to Automate | TechMintAI", title:'Five Small-Business Workflows Worth Automating First', category:'software', date, readingMinutes:7,
+    slug:'automate-small-business-workflows', seoTitle: "5 Small-Business Workflows to Automate | TechMintAI", title:'Five Small-Business Workflows Worth Automating First', category:'software', date, modifiedDate:'2026-12-06', readingMinutes:7,
     excerpt:'Start with useful automations that reduce manual work without giving software more access than it needs.',
     takeaways:['Start with reliable, repeated tasks—not everything at once.','Keep customer data accurate and permissioned.','Measure time saved and error rates after launch.'],
     blocks:[
@@ -106,11 +113,12 @@ export const articles: Article[] = [
       {heading:'4. Internal handoffs',paragraphs:['Move approved requests into the right team queue and include context so customers do not repeat information. Limit access to the people responsible for the task.']},
       {heading:'5. Weekly reporting',paragraphs:['Summarize enquiries, response times and completed work from a trustworthy source of record. Review exceptions rather than trusting a dashboard simply because it is automated.']},
       {heading:'A safe rollout pattern',paragraphs:['Pilot one workflow for a few weeks, measure before-and-after outcomes, and set alerts for failures. Separate customer consent to receive messages from consent to store or process their details; check local requirements for each. Maintain a manual fallback and an owner responsible for updates.'],bullets:['Define a metric such as hours saved or dropped enquiries.','Use least-privilege permissions for each integration.','Test missing fields, duplicate events and opt-outs.','Document how to pause or reverse an automation.']},
+      {"heading":"Reproduce a lead-routing prototype with six synthetic events","paragraphs":["We executed a small rule-based prototype with fictional lead IDs and service fields. It checks event IDs to detect duplicates, flags missing service data for manual review, and respects a contact-permission flag. Of six input events, three were queued for staff review, one was marked duplicate, one required manual review and one lacked contact permission. No message was sent. The fixture deliberately includes a replayed event to illustrate why counting every incoming row as a fresh lead is misleading.","Download the script and JSON results below to inspect the exact inputs and decisions. It runs locally without credentials or network access. It is not a live CRM integration, a legal consent assessment or a measured client time-saving claim. Production systems also need durable event IDs, access controls, consent records, retry handling and human intervention."]}
     ], sources:[{label:'NIST — Cybersecurity Framework',url:'https://www.nist.gov/cyberframework'},{label:'FTC — Business Guidance',url:'https://www.ftc.gov/business-guidance'}]
   },
 
   {
-    slug:'apr-vs-apy-explained', seoTitle: "APR vs APY: What's the Difference? | TechMintAI", title:'APR vs APY: Understand the Difference Before You Borrow or Save', category:'finance', date, modifiedDate:'2026-11-30', readingMinutes:9,
+    slug:'apr-vs-apy-explained', seoTitle: "APR vs APY: What's the Difference? | TechMintAI", title:'APR vs APY: Understand the Difference Before You Borrow or Save', category:'finance', date, modifiedDate:'2026-12-06', readingMinutes:9,
     excerpt:'APR usually describes annual borrowing cost; APY includes compounding on savings. Compare both with a worked example and learn how UK AER relates to savings rates.',
     takeaways:['APY includes the effect of compounding over a year; a quoted annual interest rate may not.','Borrowing APR may include certain costs, so comparing loans requires looking at the applicable disclosure.','Use the same time period, product terms and assumptions when comparing quoted rates.'],
     blocks:[
@@ -120,11 +128,12 @@ export const articles: Article[] = [
       {heading:'Why borrowing APR requires careful reading',paragraphs:['For a loan, APR can incorporate certain financing costs beyond the stated interest rate. A loan advertising a low interest rate may still be expensive if it has substantial fees. APR definitions and disclosure rules are not identical everywhere.','Before comparing loans, look at the lender’s written APR disclosure, total amount financed, total repayment, term length, prepayment policy and whether the interest rate can change. Two loans with the same APR but different terms can still have different monthly payments and total interest.']},
       {heading:'A practical rate-comparison checklist',paragraphs:['Use this sequence when reviewing savings products or loans. Avoid relying on the biggest number in a promotional banner without reading its conditions.'],bullets:['For savings: confirm whether the quoted figure is APY, nominal interest or another measure.','Find out whether the rate is promotional, variable, tiered or subject to balance rules.','For loans: compare APR, fees, total repayment and term rather than the payment alone.','When comparing internationally, check local regulatory definitions and currencies.']},
       {heading:'Try the numbers',paragraphs:['Our compound interest calculator illustrates the effect of a fixed rate, recurring deposits and time. It uses monthly compounding and is not a substitute for a provider’s official APY calculation. The loan payment calculator can help show the trade-off between payment size and repayment term, but it does not include loan fees.']},
+      {"heading":"An example that separates a quoted rate from borrowing costs","paragraphs":["A hypothetical savings account quotes a 5% nominal annual rate with monthly compounding. On $10,000 it yields about $511.62 in the first year under the assumptions above. A different account quotes 5% effective annual yield; with no balance changes, the corresponding annual interest is $500. The percentages are not directly interchangeable. For borrowing, use the lender's official APR disclosure and compare the total repayment and fees over the same term. The savings calculation is not a calculation of loan APR. UK readers should confirm the actual AER and product conditions in the provider's disclosures."]}
     ],
     sources:[{label:'Consumer Financial Protection Bureau — Consumer Tools',url:'https://www.consumerfinance.gov/consumer-tools/'},{label:'Federal Deposit Insurance Corporation — Consumer Resource Center',url:'https://www.fdic.gov/consumer-resource-center'}]
   },
   {
-    slug:'zero-based-budget-guide', seoTitle: "Zero-Based Budgeting: Step-by-Step Example | TechMintAI", title:'Zero-Based Budgeting: A Step-by-Step Example That Adds Up', category:'finance', date, readingMinutes:8,
+    slug:'zero-based-budget-guide', seoTitle: "Zero-Based Budgeting: Step-by-Step Example | TechMintAI", title:'Zero-Based Budgeting: A Step-by-Step Example That Adds Up', category:'finance', date, modifiedDate:'2026-12-06', readingMinutes:8,
     excerpt:'Give every unit of income a purpose, including saving and debt payments. A simple, editable method with a full example budget.',
     takeaways:['A zero-based budget gives all available income an assigned job instead of requiring you to spend it all.','Savings and extra debt payments count as allocations, not failures to budget.','Review your actual spending and adapt the plan when conditions change.'],
     blocks:[
@@ -133,11 +142,12 @@ export const articles: Article[] = [
       {heading:'Step 2: Assign money to essentials and priorities',paragraphs:['Begin with housing, utilities, food, transport, basic insurance and minimum debt payments. Then allocate to a cash buffer, planned irregular bills, additional debt payments and discretionary spending.','There is no universal ratio that suits every household. Housing costs, dependants, existing debt and income stability can make a fixed percentage rule unrealistic. Use categories that reflect actual obligations.']},
       {heading:'Step 3: Compare the plan with reality',paragraphs:['Track actual spending against the categories through the month. If groceries cost $50 more than expected, reduce another flexible category or adjust the plan. The important part is that the final allocations still reflect your available income.','A budget is a decision tool, not a character judgment. Revising your plan after an unexpected cost is often more useful than trying to force a previously chosen number.']},
       {heading:'Step 4: Make it repeatable',paragraphs:['Choose a review rhythm you can maintain. Weekly check-ins help catch overspending early, while a monthly reset accounts for changes in income and upcoming commitments. The system can be as simple as a spreadsheet or notebook.'],bullets:['Use real bank transactions to set realistic category estimates.','Include money for irregular expenses before calling it “left over.”','Protect a small emergency buffer if you can.','Avoid sharing sensitive account access with unnecessary budgeting tools.']},
+      {"heading":"Download an editable example and reconcile the month","paragraphs":["The linked CSV contains the fictional $3,200 plan from this guide and a completed actual column. In the actual month, variable expenses increase from $950 to $1,000 and the savings allocation falls from $450 to $400. Housing remains $1,550 and the extra debt payment remains $250; total allocations still equal $3,200. Open the file in a spreadsheet, replace the fictional amounts, sum both columns and subtract each total from take-home income. The target is zero unassigned income, not zero cash in the bank. Record irregular bills separately when adapting the example. The file contains no personal data or automated financial recommendations."]}
     ],
     sources:[{label:'Consumer Financial Protection Bureau — Budgeting',url:'https://www.consumerfinance.gov/consumer-tools/'},{label:'Federal Trade Commission — Consumer Advice',url:'https://consumer.ftc.gov/'}]
   },
   {
-    slug:'investment-fees-compound-over-time', seoTitle: "Investment Fees: How Expense Ratios Add Up | TechMintAI", title:'Investment Fees Explained: Why a Small Expense Ratio Can Matter', category:'investing', date, readingMinutes:9,
+    slug:'investment-fees-compound-over-time', seoTitle: "Investment Fees: How Expense Ratios Add Up | TechMintAI", title:'Investment Fees Explained: Why a Small Expense Ratio Can Matter', category:'investing', date, modifiedDate:'2026-12-06', readingMinutes:9,
     excerpt:'Compare two hypothetical funds and see how recurring fees can reduce long-term investment value, even when the percentage looks small.',
     takeaways:['An expense ratio is an annual fund operating cost expressed as a percentage of assets.','Repeated fees reduce the amount left to compound over time.','Fees matter, but risk, diversification, strategy and taxes also matter when selecting investments.'],
     blocks:[
@@ -146,6 +156,7 @@ export const articles: Article[] = [
       {heading:'Lower cost is not the whole decision',paragraphs:['Two funds can hold different assets, follow different indexes, use different strategies and have different risk exposures. A low expense ratio does not make an investment safe, appropriate or automatically superior.','Check tracking difference, asset allocation, liquidity, diversification, fund structure, provider information and how the product fits your timeline. Avoid using a single year of past performance to predict future returns.']},
       {heading:'Where to find the real fee numbers',paragraphs:['Review the official fund prospectus or key investor document for operating expenses, investment objectives, risks and other costs. Fee labels and disclosures differ by country, so verify locally.','Your investment platform may also charge account or transaction fees that are not included in a fund’s expense ratio. List all the costs you can identify before comparing two products.']},
       {heading:'Questions worth asking',paragraphs:['The most useful comparison is between products with a genuinely similar strategy and risk profile, using consistent time horizons and total expected costs.'],bullets:['What are the fund’s annual ongoing costs?','Are trading, advice and platform fees additional?','Do the funds hold comparable investments?','Can the value fall substantially before you need the money?','What taxes or currency risks apply to you?']},
+      {"heading":"Reproduce the result in our monthly-compounding calculator","paragraphs":["The annual-compounding example above is mathematically different from our calculator's monthly net-rate model. Enter $10,000 starting amount, $0 monthly contributions, 7% nominal assumed gross return, fees of 0.10% and 1.00%, and 20 years. The calculator applies 6.9%/12 and 6%/12 per month for 240 months. Its estimates before rounding are $39,592.22 and $33,102.04, a difference of $6,490.18. The annual example instead gives approximately $37,980 and $32,071. Neither models a real fund's daily expense accrual; use identical conventions when comparing results."]}
     ],
     sources:[{label:'U.S. Securities and Exchange Commission — Investor.gov',url:'https://www.investor.gov/'},{label:'Financial Industry Regulatory Authority — Investor Insights',url:'https://www.finra.org/investors'}]
   },
@@ -154,6 +165,7 @@ export const articles: Article[] = [
     "title": "What Is Vibe Coding? How AI Is Changing Software Development",
     "category": "ai",
     "date": "2026-11-24",
+    "modifiedDate": "2026-12-06",
     "readingMinutes": 6,
     "excerpt": "What is vibe coding? Discover how AI coding tools work, what beginners can build, and the practical benefits and risks of AI-generated code.",
     "takeaways": [
@@ -210,7 +222,8 @@ export const articles: Article[] = [
           "AI-assisted coding is likely to remain part of software development, but different projects need different levels of oversight. A personal prototype and a production service handling payments or medical information should not have the same release standards.",
           "Bottom line: AI makes software creation more accessible, but knowing how to evaluate, debug and maintain generated code is still essential."
         ]
-      }
+      },
+      {"heading":"Inspect a small working example instead of trusting a demo","paragraphs":["The downloadable TechMintAI lab is a small example of a local software artifact with explicit inputs, outputs and no external credentials. It processes synthetic transactions, routes fictional leads and compares permission policies. Inspect the source, run it with Node.js and compare the JSON output to the supplied reference. Change one synthetic input and trace the affected result. This is a reproducible exercise in reviewing and testing code; we are not claiming a measured productivity improvement from a particular AI coding tool."]}
     ],
     "sources": [
       {
@@ -228,6 +241,7 @@ export const articles: Article[] = [
     "title": "Wi-Fi 7 vs Wi-Fi 6: What's the Difference and Should You Upgrade?",
     "category": "technology",
     "date": "2026-11-24",
+    "modifiedDate": "2026-12-06",
     "readingMinutes": 7,
     "excerpt": "Wi-Fi 7 vs Wi-Fi 6 explained: compare channel width, modulation, latency, Multi-Link Operation, device compatibility and router upgrade value.",
     "takeaways": [
@@ -283,7 +297,8 @@ export const articles: Article[] = [
           "Consider Wi-Fi 7 if you have compatible devices, high-throughput local workloads or wireless congestion that a newer setup can address. Evaluate router placement, access-point coverage and costs first.",
           "For browsing, video calls, routine streaming and remote work, a reliable Wi-Fi 6 network may already be sufficient. Bottom line: Wi-Fi 7 has real technical advances, but upgrading only makes sense when your equipment and use case can benefit."
         ]
-      }
+      },
+      {"heading":"How to test whether a router upgrade helps your own network","paragraphs":["Measure the same local file-transfer or throughput test from the same position, using the same client, server and test duration before and after an upgrade. Record the band, channel width, connection type, distance and competing traffic. Run multiple trials and distinguish local wireless performance from an internet speed test. A newer router paired with an older client may not exercise the newer capabilities. This is a proposed measurement protocol, not a report of TechMintAI hardware benchmark results."]}
     ],
     "sources": [
       {
@@ -301,6 +316,7 @@ export const articles: Article[] = [
     "title": "What Are Stablecoins? How USDT and USDC Work, Explained for Beginners",
     "category": "fintech",
     "date": "2026-11-24",
+    "modifiedDate": "2026-12-06",
     "readingMinutes": 8,
     "excerpt": "What are stablecoins? Learn how USDT and USDC seek to track the US dollar, why people use digital-dollar tokens and their important risks.",
     "takeaways": [
@@ -362,7 +378,8 @@ export const articles: Article[] = [
           "Stablecoins could play a role in digital payment infrastructure, especially certain international transfers. Their future depends on consumer protection, technical reliability, regulatory clarity and integration with existing financial systems.",
           "Bottom line: stablecoins may be useful for transferring digital value, but it is essential to understand a token's backing, redemption terms and risks before using it. This is educational information, not a recommendation to buy a token."
         ]
-      }
+      },
+      {"heading":"Use a dated comparison sheet rather than assuming equivalence","paragraphs":["For each token, record the issuer, exact report date, reported reserve asset categories, the disclosure's scope, direct redemption eligibility, supported network, and fees or restrictions. Use the issuer's current primary documents rather than assuming that one token's terms apply to the other. A reserve snapshot is not the same as a guarantee of immediate liquidity. No current issuer balance or fee comparison is asserted here because this article's external references have not been independently rechecked in this review."]}
     ],
     "sources": [
       {
@@ -385,6 +402,7 @@ export const articles: Article[] = [
     "seoTitle": "How to Calculate AI API Costs | TechMintAI",
     "category": "ai",
     "date": "2026-11-28",
+    "modifiedDate": "2026-12-06",
     "readingMinutes": 6,
     "excerpt": "Estimate AI API costs per request, per day and per month from input and output tokens, model prices and usage. Includes a worked example and free calculator.",
     "takeaways": [
@@ -442,7 +460,8 @@ export const articles: Article[] = [
           "Where appropriate, shorten unnecessary context, set reasonable output limits and reuse stable prompt content using provider-supported caching. Add application-level quotas and monitoring; a budget alert alone may not stop requests. For an app with paying users, include infrastructure, payment processing, support and other business costs separately from the token estimate.",
           "Review the estimate as your workload grows. A realistic budget should reflect traffic peaks and changes to model pricing, not assume the initial example will stay constant."
         ]
-      }
+      },
+      {"heading":"Reproduce three synthetic workload scenarios","paragraphs":["We ran the published educational lab using fixed hypothetical prices of $1 per million input tokens and $4 per million output tokens for 30 active days. Scenario one uses 1,000 daily calls with 2,000 input and 500 output tokens: $120 per month. Scenario two triples the daily calls to 3,000 with unchanged token counts: $360. Scenario three uses 1,000 calls with 1,000 input and 250 output tokens: $60. The code produces these amounts from the token formula and the published calculator is checked against the same scenarios.","The test made zero live API requests. Token counts and prices are controlled inputs, not observed provider usage or current quotes. A real benchmark must record the actual model, billed tokens, current rates, retries, timing and sample selection. The downloadable script and results below let you reproduce this limited calculation without an API key."]}
     ],
     "sources": [
       {
@@ -465,6 +484,7 @@ export const articles: Article[] = [
     "seoTitle": "How to Create Strong Passwords | TechMintAI",
     "category": "technology",
     "date": "2026-11-28",
+    "modifiedDate": "2026-12-06",
     "readingMinutes": 6,
     "excerpt": "Learn why unique random passwords, password managers and passkeys matter, how to use a local generator, and what a password strength checker cannot tell you.",
     "takeaways": [
@@ -521,7 +541,8 @@ export const articles: Article[] = [
           "Use passkeys or additional authentication when available.",
           "Change credentials promptly when exposure is suspected."
         ]
-      }
+      },
+      {"heading":"What our automated generator checks cover","paragraphs":["Our build audit exercises the actual generator with 24 random samples that contain every selected character group and exclude the chosen ambiguous characters. It also checks the minimum and maximum permitted lengths, invalid selections, a missing cryptographic RNG and a deterministic rejection-sampling case. The checker is tested with fabricated weak and medium-length examples. Generated values are not published. These are code-level checks in a Node.js test environment, not an independent penetration test or a guarantee against every browser, device or extension risk."]}
     ],
     "sources": [
       {
@@ -544,6 +565,7 @@ export const articles: Article[] = [
     "seoTitle": "How to Spot AI Voice Scams Before Sending Money",
     "category": "fintech",
     "date": "2026-11-30",
+    "modifiedDate": "2026-12-06",
     "readingMinutes": 5,
     "excerpt": "A familiar voice is not proof of identity. Learn how to verify urgent calls, avoid AI voice payment scams and report fraud in the US or UK.",
     "takeaways": [
@@ -614,9 +636,10 @@ export const articles: Article[] = [
         "paragraphs": [
           "United States: use the FTC's ReportFraud.ftc.gov reporting service. Its consumer guidance also explains steps for different payment methods and compromised personal information.",
           "United Kingdom: Report Fraud accepts fraud reports relating to England, Wales and Northern Ireland at reportfraud.police.uk. If you live in Scotland or the crime occurred there, its reporting guidance directs you to Police Scotland on 101. In an immediate emergency in the UK, call 999.",
-          "The reporting route does not replace contacting your bank or payment provider quickly. These reporting instructions were checked against the official sources listed below on November 30, 2026."
+          "The reporting route does not replace contacting your bank or payment provider quickly. Reporting instructions may change; confirm the current route using the official resources listed below."
         ]
-      }
+      },
+      {"heading":"Practice an independent callback with a fictional scenario","paragraphs":["Before an emergency, rehearse the response with a consenting family member: use a fictional request for money, end the simulated call, find a previously saved contact and verify the request through that separate channel. Do not create a voice clone, disclose private verification phrases publicly or send a test payment. For a business, test whether a payment request is held for authorized review when independent confirmation is missing. This is a proposed safety exercise, not a measured fraud-detection success rate."]}
     ],
     "sources": [
       {
@@ -659,6 +682,7 @@ export const articles: Article[] = [
     "seoTitle": "Why Do Stablecoins Lose Their Peg? | TechMintAI",
     "category": "fintech",
     "date": "2026-12-01",
+    "modifiedDate": "2026-12-06",
     "readingMinutes": 6,
     "excerpt": "Learn why a stablecoin can trade below or above its target price, how redemption and liquidity matter, and why a return to $1 is not guaranteed.",
     "takeaways": [
@@ -727,7 +751,8 @@ export const articles: Article[] = [
         "paragraphs": [
           "A peg can be supported by reserves, collateral, redemption arrangements and market incentives, but it can fail when those mechanisms are impaired. A token designed to track a currency is not equivalent to a guaranteed bank balance. This explanation does not recommend buying, selling or trading any particular stablecoin."
         ]
-      }
+      },
+      {"heading":"Illustrative price sensitivity, separate from historical evidence","paragraphs":["For 1,000 tokens, indicative values at market prices of $1.01, $1.00, $0.99, $0.97 and $0.90 are $1,010, $1,000, $990, $970 and $900 respectively, before costs. The corresponding deviations from the $1,000 reference are +$10, $0, −$10, −$30 and −$100. These are hypothetical arithmetic scenarios, not historical observations, quotes or predictions. A quoted price does not guarantee that the entire position can be sold at that price."]}
     ],
     "sources": [
       {
@@ -758,6 +783,7 @@ export const articles: Article[] = [
     "seoTitle": "How Do Stablecoin Issuers Make Money? | TechMintAI",
     "category": "fintech",
     "date": "2026-12-01",
+    "modifiedDate": "2026-12-06",
     "readingMinutes": 6,
     "excerpt": "Understand how reserve-backed stablecoin issuers can earn interest and fees, with an illustrative revenue model and an explanation of costs and holder risks.",
     "takeaways": [
@@ -828,7 +854,8 @@ export const articles: Article[] = [
         "paragraphs": [
           "Reserve-backed stablecoin issuers can have a financial-infrastructure business model that earns income on eligible reserve assets and other services. Profit depends on costs, rates, scale, product terms and regulatory constraints. A profitable issuer does not make its tokens risk-free, and this article does not recommend any token or investment."
         ]
-      }
+      },
+      {"heading":"A simple reserve-income sensitivity exercise","paragraphs":["Holding all else constant, hypothetical average interest-bearing reserves of $50 million generate $1 million at a 2% annual yield or $2 million at 4%. At $100 million of reserves, the corresponding gross amounts are $2 million and $4 million. At $200 million, they are $4 million and $8 million. This matrix illustrates the multiplication of balance and yield, not any company's reported revenue. Real accounts may distinguish reserve income, other revenue, distribution arrangements and asset changes; review dated financial statements before making factual claims about a named issuer."]}
     ],
     "sources": [
       {
@@ -854,5 +881,7 @@ export const articles: Article[] = [
     ]
   }
 ];
+// Estimate reading time from visible article prose, not a fixed editorial number.
+export const articles: Article[] = articleEntries.map(article => ({...article, readingMinutes: Math.max(1, Math.ceil([article.title,article.excerpt,...article.takeaways,...article.blocks.flatMap(block=>[block.heading,...block.paragraphs,...(block.bullets??[])])].join(' ').trim().split(/\s+/).length/200))}));
 export const byCategory = (category: string) => articles.filter((article) => article.category === category);
 export const relatedTo = (article: Article) => [...articles.filter(a => a.category === article.category && a.slug !== article.slug),...articles.filter(a => a.category !== article.category)].slice(0,3);
