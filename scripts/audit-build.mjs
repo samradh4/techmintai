@@ -236,14 +236,7 @@ if(lab.agent.faqHandled!==1||lab.agent.assistantHandled!==3||lab.agent.assistant
 if(lab.models.liveRequests!==0||lab.models.workloads.map(x=>x.monthlyUSD).join(',')!=='120,360,60')errors.push('Synthetic model cost estimates changed');
 for(const w of lab.models.workloads){
   const result=simulateCalculator('ai-api-cost',{...apiDefaults,inputTokens:w.input,outputTokens:w.output,requests:w.calls});
-  if(result.error||result.values['Estimated monthly cost']!=='
-  console.error('Audit failed:\n'+errors.join('\n'));
-  process.exit(1);
-}
-console.log(`Audit passed: ${pages.length} HTML pages; max page ${(maxPage.bytes/1024).toFixed(1)} KB (${maxPage.file})`);
-if(largestCss)console.log(`Largest stylesheet: ${(fs.statSync(largestCss).size/1024).toFixed(1)} KB`);
-if(largestJs)console.log(`Largest JavaScript file: ${(fs.statSync(largestJs).size/1024).toFixed(1)} KB`);
-+w.monthlyUSD.toFixed(2))errors.push('Calculator disagrees with lab: '+w.name);
+  if(result.error||result.values['Estimated monthly cost']!== '$'+w.monthlyUSD.toFixed(2))errors.push('Calculator disagrees with lab: '+w.name);
 }
 for(const slug of ['ai-budgeting-apps-guide','ai-agents-vs-chatbots','automate-small-business-workflows','what-is-vibe-coding','how-to-calculate-ai-api-costs']){
   const html=fs.readFileSync(path.join(directory,'articles',slug,'index.html'),'utf8');
