@@ -224,6 +224,51 @@ for(const [slug,terms] of [
     if(!fs.readFileSync(path.join(directory,page),'utf8').includes(route))errors.push('Missing stablecoin discovery: '+page+' '+slug);
   }
 }
+
+// Content recovery: run the downloadable synthetic lab and compare with its published output.
+const {runLabs}=await import('../dist/resources/techmintai-workflow-lab.mjs');
+const lab=runLabs();
+const reference=JSON.parse(fs.readFileSync(path.join(directory,'resources/techmintai-workflow-lab-results.json'),'utf8'));
+if(JSON.stringify(lab)!==JSON.stringify(reference))errors.push('Published lab output differs from runnable code');
+if(lab.budgeting.netSpendCents!==10000||lab.budgeting.naiveOutflowCents!==36000||lab.budgeting.categoryCents.groceries!==6000)errors.push('Synthetic budgeting example changed');
+if(lab.workflow.queued!==3||lab.workflow.duplicates!==1||lab.workflow.manualReview!==1||lab.workflow.noContactPermission!==1||lab.workflow.messagesSent!==0)errors.push('Synthetic routing result changed');
+if(lab.agent.faqHandled!==1||lab.agent.assistantHandled!==3||lab.agent.assistantEscalated!==3||lab.agent.refundsIssued!==0)errors.push('Synthetic permission-boundary result changed');
+if(lab.models.liveRequests!==0||lab.models.workloads.map(x=>x.monthlyUSD).join(',')!=='120,360,60')errors.push('Synthetic model cost estimates changed');
+for(const w of lab.models.workloads){
+  const result=simulateCalculator('ai-api-cost',{...apiDefaults,inputTokens:w.input,outputTokens:w.output,requests:w.calls});
+  if(result.error||result.values['Estimated monthly cost']!=='
+  console.error('Audit failed:\n'+errors.join('\n'));
+  process.exit(1);
+}
+console.log(`Audit passed: ${pages.length} HTML pages; max page ${(maxPage.bytes/1024).toFixed(1)} KB (${maxPage.file})`);
+if(largestCss)console.log(`Largest stylesheet: ${(fs.statSync(largestCss).size/1024).toFixed(1)} KB`);
+if(largestJs)console.log(`Largest JavaScript file: ${(fs.statSync(largestJs).size/1024).toFixed(1)} KB`);
++w.monthlyUSD.toFixed(2))errors.push('Calculator disagrees with lab: '+w.name);
+}
+for(const slug of ['ai-budgeting-apps-guide','ai-agents-vs-chatbots','automate-small-business-workflows','what-is-vibe-coding','how-to-calculate-ai-api-costs']){
+  const html=fs.readFileSync(path.join(directory,'articles',slug,'index.html'),'utf8');
+  if(!html.includes('/resources/techmintai-workflow-lab.mjs')||!html.includes('/resources/techmintai-workflow-lab-results.json'))errors.push('Missing reproducible resources: '+slug);
+}
+const budget=fs.readFileSync(path.join(directory,'resources/zero-based-budget-example.csv'),'utf8').trim().split('\n').slice(1).map(x=>x.split(','));
+for(const col of [1,2])if(budget.reduce((sum,row)=>sum+Number(row[col]),0)!==3200)errors.push('Budget example allocations must reconcile');
+if(!fs.readFileSync(path.join(directory,'articles/zero-based-budget-guide/index.html'),'utf8').includes('/resources/zero-based-budget-example.csv'))errors.push('Budget worksheet link missing');
+const compoundExample=simulateCalculator('compound-interest',{currency:'USD',principal:1000,monthly:0,rate:5,years:2});
+if(compoundExample.error||compoundExample.values['Estimated balance']!=='$1,105')errors.push('Monthly compounding example differs');
+const feeExample=simulateCalculator('investment-fees',{currency:'USD',principal:10000,monthly:0,rate:7,feeA:0.1,feeB:1,years:20});
+if(feeExample.error||feeExample.values['Fund A projected value']!=='$39,592'||feeExample.values['Fund B projected value']!=='$33,102'||feeExample.values['Difference: A minus B']!=='$6,490')errors.push('Fee illustration differs from calculator');
+const equalFees=simulateCalculator('investment-fees',{currency:'USD',principal:10000,monthly:100,rate:-2,feeA:1,feeB:1,years:2});
+if(equalFees.error||equalFees.values['Difference: A minus B']!=='$0')errors.push('Equal fees must have zero difference');
+const savingsExample=simulateCalculator('savings-goal',{currency:'USD',target:4500,principal:900,rate:0,years:1});
+if(savingsExample.error||savingsExample.values['Required monthly savings']!=='$300')errors.push('Savings example differs from calculator');
+const investmentExample=simulateCalculator('monthly-investment',{currency:'USD',monthly:200,rate:0,years:1});
+if(investmentExample.error||investmentExample.values['Estimated future value']!=='$2,400')errors.push('Monthly contribution zero-rate example differs');
+const loanExample=simulateCalculator('loan-payment',{currency:'USD',principal:20000,rate:7,years:5});
+if(loanExample.error||loanExample.values['Monthly payment']!=='$396.02')errors.push('Loan payment precision regression');
+for(const file of pages.filter(f=>f.includes('/articles/')&&f.endsWith('/index.html'))){
+  const html=fs.readFileSync(file,'utf8');
+  if(!html.includes('External reference pages were not independently rechecked in this revision'))errors.push('Missing source-review limitation: '+file);
+}
+
 if (errors.length) {
   console.error('Audit failed:\n'+errors.join('\n'));
   process.exit(1);
