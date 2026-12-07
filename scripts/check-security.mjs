@@ -32,6 +32,11 @@ for (const rule of ["default-src 'self'", "object-src 'none'", "base-uri 'self'"
   if (!csp.includes(rule)) errors.push('CSP missing: ' + rule);
 }
 if (csp.includes("'unsafe-inline'") || csp.includes("'unsafe-eval'")) errors.push('CSP contains unsafe inline/eval allowance');
+// GA4 collection endpoint observed in the production browser (2026-12-07).
+// Permit only the observed path on www.google.com, not all Google endpoints.
+const connectSources = (csp.split(';').map(rule=>rule.trim()).find(rule=>rule.startsWith('connect-src ')) || '').split(/\s+/).slice(1);
+const expectedConnect = ["'self'", "https://www.google-analytics.com", "https://*.google-analytics.com", "https://www.google.com/g/collect"];
+if (connectSources.length !== expectedConnect.length || expectedConnect.some(source=>!connectSources.includes(source))) errors.push('Unexpected CSP connect-src: GA4 collection must be allowed without broadening unrelated connections');
 const walk = (dir) => fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
   const filename = path.join(dir, e.name);
   return e.isDirectory() ? walk(filename) : [filename];
