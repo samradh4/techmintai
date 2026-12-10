@@ -280,6 +280,13 @@ for(const slug of ['compound-interest','monthly-investment','loan-payment','savi
     if(name==='years'&&(min!==0.5||step!=='0.5'))errors.push('Year selector must align to six-month increments: '+slug);
   }
 }
+// The article ad unit is prepared but no advertising may be emitted before launch approval.
+const adConfig=fs.readFileSync('src/ads.ts','utf8');
+if(!adConfig.includes("slot: '5368220518'")||!adConfig.includes("client: 'ca-pub-7796936600916162'")||!adConfig.includes('ADS_RUNTIME_READY: boolean = false'))errors.push('Prepared article advertising configuration changed or lock removed');
+for(const file of pages){
+  const html=fs.readFileSync(file,'utf8');
+  if(/adsbygoogle\.js|<ins\b[^>]*class=["'][^"']*adsbygoogle|data-ad-slot=/.test(html))errors.push('Advertising must remain inactive until verified launch: '+file);
+}
 const sellerRecord=fs.readFileSync(path.join(directory,'ads.txt'),'utf8').trim();
 if(sellerRecord!=='google.com, pub-7796936600916162, DIRECT, f08c47fec0942fa0')errors.push('ads.txt does not match site ownership publisher');
 
