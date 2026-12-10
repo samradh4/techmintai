@@ -280,6 +280,8 @@ for(const slug of ['compound-interest','monthly-investment','loan-payment','savi
     if(name==='years'&&(min!==0.5||step!=='0.5'))errors.push('Year selector must align to six-month increments: '+slug);
   }
 }
+// Test the isolated dormant runtime with simulated DOM objects; no network requests.
+await import('./check-ad-runtime.mjs');
 // The article ad unit is prepared but no advertising may be emitted before launch approval.
 const adConfig=fs.readFileSync('src/ads.ts','utf8');
 if(!adConfig.includes("slot: '5368220518'")||!adConfig.includes("client: 'ca-pub-7796936600916162'")||!adConfig.includes('ADS_RUNTIME_READY: boolean = false'))errors.push('Prepared article advertising configuration changed or lock removed');
