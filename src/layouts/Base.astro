@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { SITE, canonical } from '../config';
-import { ARTICLE_AD, articleAdsEnabled } from '../ads';
 
 const {
   title,
@@ -22,8 +21,6 @@ const url = canonical(path);
 const ogImage = canonical('/og-default.png');
 const ga4Id = privateTool ? '' : (import.meta.env.PUBLIC_GA4_ID || '');
 const hasAnalytics = /^G-[A-Z0-9]+$/.test(ga4Id);
-const adClient = ARTICLE_AD.client;
-const showAds = !privateTool && type === 'article' && articleAdsEnabled;
 const organization = {
   '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name,
   url: `${SITE.url}/`, logo: { '@type':'ImageObject', url: canonical('/techmintai-logo.webp') },
@@ -79,7 +76,7 @@ const serializedSchema = JSON.stringify({'@context':'https://schema.org','@graph
     {type === 'article' && category && <meta property="article:section" content={category} />}
     <title>{seoTitle ?? pageTitle}</title>
     <script type="application/ld+json" set:html={serializedSchema} />
-    {showAds && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adClient}`} crossorigin="anonymous" />}
+    <!-- Ad loading is reserved for the verified CMP adapter, not the base layout. -->
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
