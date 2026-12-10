@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE, canonical } from '../config';
+import { ARTICLE_AD, articleAdsEnabled } from '../ads';
 
 const {
   title,
@@ -21,9 +22,8 @@ const url = canonical(path);
 const ogImage = canonical('/og-default.png');
 const ga4Id = privateTool ? '' : (import.meta.env.PUBLIC_GA4_ID || '');
 const hasAnalytics = /^G-[A-Z0-9]+$/.test(ga4Id);
-const adClient = import.meta.env.PUBLIC_ADSENSE_CLIENT_ID || '';
-const adsConsentConfigured = import.meta.env.PUBLIC_ADS_CONSENT_CONFIGURED === 'true';
-const showAds = !privateTool && /^ca-pub-\d+$/.test(adClient) && adsConsentConfigured;
+const adClient = ARTICLE_AD.client;
+const showAds = !privateTool && type === 'article' && articleAdsEnabled;
 const organization = {
   '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name,
   url: `${SITE.url}/`, logo: { '@type':'ImageObject', url: canonical('/techmintai-logo.webp') },
