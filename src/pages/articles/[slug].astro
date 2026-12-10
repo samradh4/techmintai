@@ -2,6 +2,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import ArticleDisplayAd from '../../components/ArticleDisplayAd.astro';
 import { articles, relatedTo, type Article } from '../../data/articles';
 import { categories, canonical, SITE } from '../../config';
 
@@ -149,6 +150,8 @@ const jsonLd = [
               )}
             </section>
           ))}
+
+          <ArticleDisplayAd />
 
           {hasLab && (
             <section aria-labelledby="lab-resources-heading">
