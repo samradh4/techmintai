@@ -880,6 +880,147 @@ const articleEntries: Article[] = [
         "url": "https://www.bankofengland.co.uk/"
       }
     ]
+  },
+  {
+    "slug": "ai-agent-cost-per-task",
+    "title": "How to Measure AI Agent Cost per Successful Task",
+    "seoTitle": "AI Agent Cost per Successful Task: A Worked Example",
+    "category": "ai",
+    "date": "2026-12-11",
+    "readingMinutes": 4,
+    "excerpt": "Compare AI agent workflows using total cost, successful outcomes, retries and human review, with a reproducible fictional benchmark.",
+    "takeaways": [
+      "Divide the total cost of the test batch by the number of successful tasks, not the number of API calls.",
+      "Include retries, tool charges and human review; define success before testing.",
+      "The cheapest token rate does not necessarily produce the lowest cost per successful task."
+    ],
+    "blocks": [
+      {
+        "heading": "What does an AI agent actually cost to run?",
+        "paragraphs": [
+          "An agent may make several model calls, look up a document, invoke a tool and ask a human to review an answer. A single API request price therefore does not describe the complete cost of an outcome. To compare workflows, start with a fixed set of representative tasks and a clear definition of success.",
+          "For example, a support workflow might succeed only when it correctly identifies the customer's issue and produces a policy-compliant response. An incorrect answer that looks fluent is not a success. An unresolved task still consumes resources and must remain in the cost numerator."
+        ]
+      },
+      {
+        "heading": "A fictional test of two workflows",
+        "paragraphs": [
+          "Imagine testing 100 identical support tasks with two candidate workflows. Workflow A costs $8 in model and tool charges and $12 in human review. It completes 80 tasks correctly. Workflow B costs $15 in model and tool charges and $5 in review, completing 95 tasks correctly. Both spend $20 in total.",
+          "Workflow A costs $0.25 per successful task. Workflow B costs approximately $0.21. The second workflow has higher model charges but a lower cost per successful task in this invented test. These are not observed results or live prices."
+        ]
+      },
+      {
+        "heading": "Calculate the unit economics",
+        "paragraphs": [
+          "Total batch cost = model charges + tool charges + review cost + other attributable expenses. Cost per successful task = total batch cost divided by successful tasks. Success rate = successful tasks divided by attempted tasks. If no tasks succeed, the cost per successful task is undefined; do not report it as zero.",
+          "If reviewers work for 30 minutes at an assumed $24 per hour, include $12 in review cost. Charge the same hourly assumption to both workflows. Include failed attempts, retries and any billable output that is not shown to the user. Keep fixed deployment and integration costs separate or allocate them consistently."
+        ]
+      },
+      {
+        "heading": "How to run your own comparison",
+        "paragraphs": [
+          "Use a representative, de-identified set of tasks. Freeze the inputs, success rubric and pricing assumptions before comparing systems. Include easy and difficult examples and record failures, response times and manual interventions."
+        ],
+        "bullets": [
+          "Use the same test tasks and scoring rules for each candidate.",
+          "Record model usage, tool calls, review minutes and outcome.",
+          "Check that a cheaper answer has not traded away accuracy, privacy or safety.",
+          "Repeat with another sample before using the figures to price a customer contract."
+        ]
+      },
+      {
+        "heading": "When cost per task is not enough",
+        "paragraphs": [
+          "A workflow that is cheaper on average may still be inappropriate if rare errors are expensive. Track serious mistakes separately and require human approval for consequential actions. Compare latency and the percentage of tasks requiring escalation alongside the cost figure.",
+          "Use your actual provider's current billing rates, including caching or separate tool fees if they apply. The example deliberately uses invented aggregate amounts so it remains reproducible without a live model account."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI — API pricing (check current rates)",
+        "url": "https://openai.com/api/pricing/"
+      },
+      {
+        "label": "Anthropic — pricing (check current rates)",
+        "url": "https://www.anthropic.com/pricing"
+      },
+      {
+        "label": "Google AI for Developers — Gemini API pricing",
+        "url": "https://ai.google.dev/gemini-api/docs/pricing"
+      }
+    ]
+  },
+  {
+    "slug": "stablecoin-payment-fees-explained",
+    "title": "Stablecoin Payment Fees Explained: What Does a Transfer Really Cost?",
+    "seoTitle": "Stablecoin Payment Fees: Network, Conversion and Cash-Out Costs",
+    "category": "fintech",
+    "date": "2026-12-11",
+    "readingMinutes": 4,
+    "excerpt": "Understand the full cost of a stablecoin payment, from purchase and network fees to conversion and withdrawal, with an illustrative $500 transfer.",
+    "takeaways": [
+      "A low blockchain network fee is not necessarily a low total payment cost.",
+      "Compare the amount the recipient actually receives in the same currency and at the same time.",
+      "The examples use fictional fees and exchange rates, not live quotes or recommendations."
+    ],
+    "blocks": [
+      {
+        "heading": "Why the network fee is only part of the cost",
+        "paragraphs": [
+          "A stablecoin transfer may involve purchasing tokens, sending them on a supported network and converting them into the recipient's desired currency. Each step can involve a fee, spread or exchange-rate difference. The combination depends on the services and network used.",
+          "The sender and recipient should establish whether the recipient wants tokens or spendable local currency. A quote that ends with tokens in a wallet cannot be compared directly with a quote that deposits local currency into a bank account."
+        ]
+      },
+      {
+        "heading": "A hypothetical $500 payment comparison",
+        "paragraphs": [
+          "Suppose the sender has a total budget of $500 and the recipient ultimately needs US dollars. In Route A, assume $2 to acquire the tokens, $1 in network fees and $4 to convert and withdraw. Assume all costs come from the original budget, the token exchanges at the modeled dollar value, and no other charges apply. The recipient receives $493: total cost $7, or 1.4% of the budget.",
+          "In Route B, assume acquisition costs $0, network costs $0.50 and conversion and withdrawal cost $10. The recipient receives $489.50: total cost $10.50, or 2.1%. Despite the lower network charge, Route B is more expensive in this fictional example. These figures are not quotes from real providers."
+        ]
+      },
+      {
+        "heading": "How to compare payment quotes",
+        "paragraphs": [
+          "Use a common source amount and destination currency. If you know the recipient amount in another currency, convert it using a clearly identified reference exchange rate from the same time. The difference from the source budget is an estimate of total cost. Avoid double-counting a fee already deducted from the quoted recipient amount.",
+          "When comparing a sterling-funded payment with a dollar-denominated token, account for exchange-rate exposure as well as explicit charges. A token's dollar target is not a sterling price guarantee."
+        ],
+        "bullets": [
+          "Check acquisition fees and the actual buy price, not just the advertised fee.",
+          "Check the sending network, the receiving wallet's network support and the displayed charge.",
+          "Check the recipient's conversion spread, minimum withdrawal and cash-out fees.",
+          "Verify the destination independently and compare final amounts before committing."
+        ]
+      },
+      {
+        "heading": "Costs and risks that a fee comparison can miss",
+        "paragraphs": [
+          "A stablecoin may trade away from its target value. The rate available when acquiring a token can differ from the rate available when selling it. Network congestion, provider availability, account restrictions and processing delays can change the actual outcome.",
+          "A wrong destination or incompatible network can lead to loss of funds. Verify supported networks and the recipient's details in the official interfaces. Never disclose a wallet recovery phrase to someone offering to help with a transfer."
+        ]
+      },
+      {
+        "heading": "What to look for in a provider's disclosure",
+        "paragraphs": [
+          "Review current fees, supported networks, conversion terms and eligibility in the provider's official documentation. Issuer reserve disclosures and redemption rules address different questions from retail transfer fees. The lowest quoted fee is not proof of reliable redemption, protection or suitability.",
+          "This guide explains comparison arithmetic, not which stablecoin or payment provider to use. It does not assert current rates, regulatory permissions or availability in any country."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Circle — USDC information and issuer disclosures",
+        "url": "https://www.circle.com/usdc"
+      },
+      {
+        "label": "Tether — reserve transparency information",
+        "url": "https://tether.to/en/transparency/"
+      },
+      {
+        "label": "Bank for International Settlements — research and publications",
+        "url": "https://www.bis.org/"
+      }
+    ]
   }
 ];
 // Estimate reading time from visible article prose, not a fixed editorial number.
