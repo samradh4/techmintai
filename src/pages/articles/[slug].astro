@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import ArticleDisplayAd from '../../components/ArticleDisplayAd.astro';
+import PaymentChecklist from '../../components/PaymentChecklist.astro';
 import { articles, relatedTo, type Article } from '../../data/articles';
 import { categories, canonical, SITE } from '../../config';
 
@@ -131,7 +132,7 @@ const jsonLd = [
             </ul>
           </section>
 
-          {article.blocks.map((block, index) => (
+          {article.blocks.map((block, index) => (<>
             <section aria-labelledby={`section-${index + 1}`}>
               <h2 id={`section-${index + 1}`}>
                 {block.heading}
@@ -149,7 +150,8 @@ const jsonLd = [
                 </ul>
               )}
             </section>
-          ))}
+            {article.slug === 'recognize-digital-payment-scams' && index === 0 && <PaymentChecklist />}
+          </>))}
 
           <ArticleDisplayAd />
 
