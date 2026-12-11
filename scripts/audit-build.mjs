@@ -186,6 +186,14 @@ if(!paymentGuide.includes('href="https://techmintai.com/articles/recognize-digit
 for(const slug of ['how-to-create-strong-passwords','password-managers-and-passkeys','ai-budgeting-apps-guide','automate-small-business-workflows']){
   if(!fs.readFileSync(path.join(directory,'articles',slug,'index.html'),'utf8').includes('href="/articles/recognize-digital-payment-scams/"'))errors.push('Missing payment guide link: '+slug);
 }
+// Verify the new free reader resource is shipped, local-only and limited to its article.
+if(!paymentGuide.includes('id="payment-checklist"')||!paymentGuide.includes('/resources/payment-verification-checklist.txt')||!paymentGuide.includes('type="reset"'))errors.push('Payment verification checklist missing');
+const checklistHtml=paymentGuide.match(/<section\b[^>]*id="payment-checklist"[\s\S]*?<\/section>/)?.[0]||'';
+if((checklistHtml.match(/type="checkbox"/g)||[]).length!==5||/\b(?:action|name)=|<script\b|type="submit"/i.test(checklistHtml))errors.push('Checklist must be five local checkboxes without submission');
+const checklistText=fs.readFileSync(path.join(directory,'resources/payment-verification-checklist.txt'),'utf8');
+if((checklistText.match(/^\[ \]/gm)||[]).length!==5||!checklistText.includes('does not prove a payment is safe'))errors.push('Offline checklist incomplete');
+const savingsGuide=fs.readFileSync(path.join(directory,'articles/how-to-calculate-ai-api-costs/index.html'),'utf8');
+if(!savingsGuide.includes('net monthly savings are $45')||!savingsGuide.includes('simple payback is two months'))errors.push('AI cost savings example missing');
 const ratesGuide=fs.readFileSync(path.join(directory,'articles/apr-vs-apy-explained/index.html'),'utf8');
 if(!ratesGuide.includes('annual equivalent rate (AER)')||!ratesGuide.includes('5.116%'))errors.push('Rate comparison explanation missing');
 
