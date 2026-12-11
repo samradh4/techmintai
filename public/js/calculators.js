@@ -19,6 +19,22 @@ if(form){
     const inputs=[...form.querySelectorAll('input[type=number]')];
     if(inputs.some(input=>!input.checkValidity()||!Number.isFinite(Number(input.value)))) { error.hidden=false;error.textContent='Please check the input values and their allowed ranges.';output.replaceChildren();return; }
     error.hidden=true;error.textContent='';
+    if(typ==='ai-automation-roi'){
+      const hours=get('hours'),hourly=get('hourlyCost'),automated=get('automated'),realized=get('realized'),recurring=get('recurring'),setup=get('setup');
+      const recovered=hours*automated/100,value=recovered*hourly*realized/100,net=value-recurring,annualNet=12*net-setup,cost=setup+12*recurring;
+      const roi=cost>0?annualNet/cost*100:null,payback=net>0?setup/net:null;
+      if([recovered,value,net,annualNet,cost,roi??0,payback??0].some(x=>!Number.isFinite(x)||Math.abs(x)>1e16)){error.hidden=false;error.textContent='This combination gives an impractically large result. Please use smaller inputs.';output.replaceChildren();return;}
+      const num=x=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(x);
+      const amount=x=>loanMoney(x,currency);
+      const months=payback===null?'Not reached':setup===0?'No upfront cost':payback<.01?'Less than 0.01 months':num(payback)+' months';
+      render([
+        ['Net monthly benefit',amount(net)],['First-year net benefit',amount(annualNet)],
+        ['First-year ROI',roi===null?'Undefined (zero cost)':num(roi)+'%'],
+        ['Simple payback',months],['Hours recovered per month',num(recovered)+' hours'],
+        ['Monthly realized value',amount(value)],['First-year total cost',amount(cost)]
+      ],currency,x=>x);
+      return;
+    }
     if(typ==='ai-api-cost'){
       const input=get('inputTokens')/1e6*get('inputPrice'),generated=get('outputTokens')/1e6*get('outputPrice');
       const requests=get('requests'),days=get('days'),perRequest=input+generated,perDay=perRequest*requests;
