@@ -153,6 +153,20 @@ const jsonLd = [
             {article.slug === 'recognize-digital-payment-scams' && index === 0 && <PaymentChecklist />}
           </>))}
 
+          {article.slug === 'ai-agent-cost-per-task' && (
+            <section aria-labelledby="agent-cost-comparison"><h2 id="agent-cost-comparison">Compare the two fictional workflows</h2>
+              <div class="comparison-scroll" role="region" aria-label="AI cost comparison" tabindex="0"><table class="reader-comparison"><caption>Illustrative test of 100 tasks each</caption><thead><tr><th scope="col">Measure</th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody>{[['Model and tools','$8','$15'],['Human review','$12','$5'],['Total cost','$20','$20'],['Successful tasks','80','95'],['Cost per success','$0.25','$0.21']].map(r=><tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table></div>
+              <p><a href="/tools/ai-api-cost/">Estimate token charges with the free calculator</a> and read our <a href="/articles/how-to-calculate-ai-api-costs/">API cost guide</a>.</p>
+            </section>
+          )}
+          {article.slug === 'stablecoin-payment-fees-explained' && (
+            <section aria-labelledby="payment-cost-comparison"><h2 id="payment-cost-comparison">Compare the two fictional payment routes</h2>
+              <div class="comparison-scroll" role="region" aria-label="Payment fee comparison" tabindex="0"><table class="reader-comparison"><caption>Illustrative $500 budget, USD to USD</caption><thead><tr><th scope="col">Measure</th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody>{[['Acquisition','$2','$0'],['Network','$1','$0.50'],['Conversion and withdrawal','$4','$10'],['Total cost','$7','$10.50'],['Recipient receives','$493','$489.50']].map(r=><tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table></div>
+              <p>Read <a href="/articles/why-stablecoins-lose-their-peg/">why stablecoins lose their peg</a>, <a href="/articles/how-stablecoin-issuers-make-money/">how issuers earn income</a> and our <a href="/articles/recognize-digital-payment-scams/">payment verification checklist</a>.</p>
+            </section>
+          )}
+          {['ai-agents-vs-chatbots','how-to-calculate-ai-api-costs'].includes(article.slug) && <p>Compare complete workloads with our <a href="/articles/ai-agent-cost-per-task/">AI agent cost per successful task guide</a>.</p>}
+          {['what-are-stablecoins-usdt-usdc','how-stablecoin-issuers-make-money','why-stablecoins-lose-their-peg'].includes(article.slug) && <p>For a payment example, see <a href="/articles/stablecoin-payment-fees-explained/">how to compare stablecoin transfer fees</a>.</p>}
           <ArticleDisplayAd />
 
           {hasLab && (
@@ -183,7 +197,7 @@ const jsonLd = [
               does not mean they reviewed this article.
             </p>
 
-            <p>Editorial review note (December 6, 2026): the examples and article structure were reviewed internally. External reference pages were not independently rechecked in this revision. The links below are starting points for verification; consult the current official documents before relying on time-sensitive information.</p>
+            <p>Editorial review note ({article.modifiedDate || article.date}): the examples and article structure were reviewed internally. External reference pages were not independently rechecked in this revision. The links below are starting points for verification; consult the current official documents before relying on time-sensitive information.</p>
             {['what-are-stablecoins-usdt-usdc','why-stablecoins-lose-their-peg','how-stablecoin-issuers-make-money'].includes(article.slug) && (
               <p>These resources are not a live-verified assessment of any issuer. All numerical examples are hypothetical; no current issuer balances, rates or redemption terms are asserted.</p>
             )}
@@ -305,3 +319,7 @@ const jsonLd = [
     </div>
   </section>
 </Base>
+
+<style>
+.comparison-scroll{max-width:100%;overflow-x:auto;margin:16px 0 24px}.reader-comparison{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.5}.reader-comparison caption{text-align:left;font-size:.8rem;color:var(--muted);padding:8px 0}.reader-comparison td,.reader-comparison th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}.reader-comparison thead{background:var(--paper)}.reader-comparison td{white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
