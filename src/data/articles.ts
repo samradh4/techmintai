@@ -73,8 +73,8 @@ const articleEntries: Article[] = [
     ], sources:[{label:'NIST — AI Risk Management Framework',url:'https://www.nist.gov/itl/ai-risk-management-framework'},{label:'OWASP — Large Language Model Applications',url:'https://owasp.org/www-project-top-10-for-large-language-model-applications/'}]
   },
   {
-    slug:'recognize-digital-payment-scams', seoTitle: "Verify a Digital Payment Request Before Sending Money", title:'How to Verify a Digital Payment Request and Avoid Scams', category:'fintech', date, modifiedDate:'2026-12-06', readingMinutes:10,
-    excerpt:'Verify the recipient, payment details and request through a trusted channel before sending money. See a five-step checklist and realistic payment scam examples.',
+    slug:'recognize-digital-payment-scams', seoTitle: "Verify a Digital Payment Request Before Sending Money", title:'How to Verify a Digital Payment Request and Avoid Scams', category:'fintech', date, modifiedDate:'2026-12-11', readingMinutes:10,
+    excerpt:'Verify the recipient and payment details independently before sending money. Use the free interactive five-step checklist and practical scam examples.',
     takeaways:['Independently verify the recipient and payment details using contact information you found yourself.','Unexpected digital-disbursement, refund or account-verification messages can be phishing attempts.','If you sent money or exposed login details, contact your provider immediately and report the incident through an official channel.'],
     blocks:[
       {heading:'How can you confirm that a digital payment request is legitimate?',paragraphs:['Before sending money, contact the requester using a number or website you already trust. Confirm that they actually requested the payment, match the recipient and account details against a trusted record, and review the amount and payment destination in your own bank or payment app. Do not pay until any discrepancy is resolved. A logo, sender name or familiar conversation is not proof.','Use these five checks even when the message appears to come from a known business or friend. No single check guarantees that a payment is safe.'],bullets:['Check whether you expected the request and whether the amount and purpose make sense.','Independently contact the requester through a previously verified number or official app—not the contact details in the message.','Confirm the recipient name, payment handle or bank account details against a trusted record.','Open your own payment app or bank website and review exactly what you are authorizing.','Stop if details differ, the sender refuses verification or you are pressured to act immediately.']},
@@ -402,7 +402,7 @@ const articleEntries: Article[] = [
     "seoTitle": "How to Calculate AI API Costs | TechMintAI",
     "category": "ai",
     "date": "2026-11-28",
-    "modifiedDate": "2026-12-06",
+    "modifiedDate": "2026-12-11",
     "readingMinutes": 6,
     "excerpt": "Estimate AI API costs per request, per day and per month from input and output tokens, model prices and usage. Includes a worked example and free calculator.",
     "takeaways": [
@@ -454,10 +454,11 @@ const articleEntries: Article[] = [
         ]
       },
       {
-        "heading": "How to manage API spending without sacrificing quality",
+        "heading": "How to calculate AI API cost savings without sacrificing quality",
         "paragraphs": [
           "Start by measuring cost per successful task rather than choosing solely by the cheapest published rate. A cheaper model that requires repeated retries can cost more overall. Compare models on representative examples, including difficult or long requests, and track accuracy, latency and usage.",
           "Where appropriate, shorten unnecessary context, set reasonable output limits and reuse stable prompt content using provider-supported caching. Add application-level quotas and monitoring; a budget alert alone may not stop requests. For an app with paying users, include infrastructure, payment processing, support and other business costs separately from the token estimate.",
+          "Calculate savings by subtracting the new total monthly cost from the original total. Divide by the original cost and multiply by 100 for percentage savings when the original cost is positive. For the hypothetical $120 and $60 workload examples in this guide, gross token savings are $60 per month (50%). If the change requires $15 per month of additional infrastructure, net monthly savings are $45 (37.5% of the original $120 token budget). If implementation costs $90 once, simple payback is two months at that constant $45 monthly saving. This is a fictional comparison, not measured savings; check that task quality and success rates remain comparable.",
           "Review the estimate as your workload grows. A realistic budget should reflect traffic peaks and changes to model pricing, not assume the initial example will stay constant."
         ]
       },
