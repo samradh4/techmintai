@@ -1,0 +1,14 @@
+TECHMINTAI — BEFORE YOU PAY
+Independent payment verification checklist
+
+[ ] I expected this request, and its amount and purpose make sense.
+[ ] I contacted the requester independently using a previously trusted number or official channel.
+[ ] I confirmed the intended recipient and destination against trusted records.
+[ ] I opened my own payment app and reviewed the action, amount and destination.
+[ ] There are no unresolved discrepancies, unexpected changes or pressure to act.
+
+If any answer is uncertain, pause the payment and verify it independently.
+Completing the checklist does not prove a payment is safe. Never write passwords, one-time codes or bank credentials on this checklist.
+If you have already sent money to a suspected scammer, contact your payment provider through an official channel immediately.
+
+Full guide: https://techmintai.com/articles/recognize-digital-payment-scams/
