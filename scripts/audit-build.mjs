@@ -63,6 +63,30 @@ function simulateCalculator(type, values, invalid=false) {
   vm.runInNewContext(calculatorScript,{document,Intl});
   return {error:!error.hidden,values:Object.fromEntries((output.children[0]?.children??[]).map(node=>[node.children[1].textContent,node.children[0].textContent]))};
 }
+const roiDefaults={currency:'USD',hours:100,hourlyCost:25,automated:60,realized:80,recurring:150,setup:600};
+const roiDefault=simulateCalculator('ai-automation-roi',roiDefaults);
+for(const [label,expected] of Object.entries({'Net monthly benefit':'$1,050.00','First-year net benefit':'$12,000.00','First-year ROI':'500%','Simple payback':'0.57 months','Hours recovered per month':'60 hours','Monthly realized value':'$1,200.00','First-year total cost':'$2,400.00'})){
+  if(roiDefault.error||roiDefault.values[label]!==expected)errors.push('ROI default mismatch: '+label+' '+roiDefault.values[label]);
+}
+for(const [changes,label,expected] of [
+  [{realized:0},'First-year ROI','-100%'],
+  [{realized:0},'Simple payback','Not reached'],
+  [{recurring:0,setup:0},'First-year ROI','Undefined (zero cost)'],
+  [{setup:0},'Simple payback','No upfront cost'],
+  [{realized:10,recurring:150},'Simple payback','Not reached'],
+  [{currency:'GBP'},'Net monthly benefit','£1,050.00'],
+  [{hours:0},'Hours recovered per month','0 hours']
+]){
+  const x=simulateCalculator('ai-automation-roi',{...roiDefaults,...changes});
+  if(x.error||x.values[label]!==expected)errors.push('ROI edge case mismatch: '+label+' '+x.values[label]);
+}
+const invalidRoi=simulateCalculator('ai-automation-roi',{...roiDefaults,automated:101},true);
+if(!invalidRoi.error||Object.keys(invalidRoi.values).length)errors.push('ROI must reject invalid input');
+const roiPage=fs.readFileSync(path.join(directory,'tools/ai-automation-roi/index.html'),'utf8');
+if(!roiPage.includes('data-calculator="ai-automation-roi"')||!roiPage.includes('Time savings are not guaranteed cash savings'))errors.push('ROI page missing markup or caveat');
+for(const file of ['index.html','tools/index.html','sitemap-0.xml','articles/ai-agent-cost-per-task/index.html','articles/how-to-calculate-ai-api-costs/index.html','articles/automate-small-business-workflows/index.html']){
+  if(!fs.readFileSync(path.join(directory,file),'utf8').includes('/tools/ai-automation-roi/'))errors.push('ROI discovery missing: '+file);
+}
 const apiDefaults={currency:'USD',inputTokens:2000,outputTokens:500,inputPrice:1,outputPrice:4,requests:1000,days:30};
 const defaultApi=simulateCalculator('ai-api-cost',apiDefaults);
 for(const [label,expected] of Object.entries({'Estimated monthly cost':'$120.00','Cost per request':'$0.004','Daily cost':'$4.00','Monthly input cost':'$60.00','Monthly output cost':'$60.00'})){
@@ -273,7 +297,7 @@ for(const file of pages.filter(f=>f.includes('/articles/')&&f.endsWith('/index.h
 
 // Validate default numeric fields against the generated HTML step/min/max attributes.
 // The arithmetic harness alone cannot detect invalid default input values.
-for(const slug of ['compound-interest','monthly-investment','loan-payment','savings-goal','investment-fees','ai-api-cost']){
+for(const slug of ['compound-interest','monthly-investment','loan-payment','savings-goal','investment-fees','ai-api-cost','ai-automation-roi']){
   const html=fs.readFileSync(path.join(directory,'tools',slug,'index.html'),'utf8');
   const fields=[...html.matchAll(/<input\b[^>]*>/g)].map(m=>m[0]).filter(tag=>/\btype="number"/.test(tag));
   if(!fields.length)errors.push('No numeric inputs: '+slug);
