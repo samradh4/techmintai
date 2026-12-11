@@ -297,6 +297,18 @@ for(const file of pages){
   const html=fs.readFileSync(file,'utf8');
   if(/adsbygoogle\.js|<ins\b[^>]*class=["'][^"']*adsbygoogle|data-ad-slot=/.test(html))errors.push('Advertising must remain inactive until verified launch: '+file);
 }
+// Verify the two new educational comparison guides and discovery paths.
+for(const [slug,category,terms] of [
+  ['ai-agent-cost-per-task','ai',['$0.25','$0.21','agent-cost-comparison']],
+  ['stablecoin-payment-fees-explained','fintech',['$493','$489.50','payment-cost-comparison']]
+]){
+  const route='/articles/'+slug+'/';
+  const html=fs.readFileSync(path.join(directory,'articles',slug,'index.html'),'utf8');
+  for(const term of [...terms,'"@type":"Article"','2026-12-11'])if(!html.includes(term))errors.push('New guide missing '+term+': '+slug);
+  for(const file of ['index.html','guides/index.html','category/'+category+'/index.html','rss.xml','sitemap-0.xml']){
+    if(!fs.readFileSync(path.join(directory,file),'utf8').includes(route))errors.push('New guide discovery missing: '+file+' '+slug);
+  }
+}
 const sellerRecord=fs.readFileSync(path.join(directory,'ads.txt'),'utf8').trim();
 if(sellerRecord!=='google.com, pub-7796936600916162, DIRECT, f08c47fec0942fa0')errors.push('ads.txt does not match site ownership publisher');
 
