@@ -1,0 +1,30 @@
+---
+const checks = [
+  'I expected this request, and its amount and purpose make sense.',
+  'I contacted the requester independently using a previously trusted number or official channel.',
+  'I confirmed the intended recipient and destination against trusted records.',
+  'I opened my own payment app and reviewed the action, amount and destination.',
+  'There are no unresolved discrepancies, unexpected changes or pressure to act.',
+];
+---
+<section id="payment-checklist" class="payment-checklist" aria-labelledby="payment-checklist-title">
+  <h2 id="payment-checklist-title">Before you pay: interactive verification checklist</h2>
+  <p>Use these checks as a reminder, not a fraud detector. If any answer is uncertain, pause the payment and verify it independently. Even completing every check does not establish that a request is safe.</p>
+  <form autocomplete="off">
+    <fieldset>
+      <legend>Confirm each step for this request</legend>
+      {checks.map(check => <label><input type="checkbox" autocomplete="off" /><span>{check}</span></label>)}
+    </fieldset>
+    <button class="button secondary" type="reset">Clear checklist</button>
+  </form>
+  <p class="checklist-note">No bank details or payment information are requested. This checklist does not submit or store responses. <a href="/resources/payment-verification-checklist.txt" download>Download a plain-text copy</a> for offline use.</p>
+</section>
+<style>
+  .payment-checklist{border:1px solid var(--line);background:var(--paper);padding:clamp(16px,4vw,28px);margin:30px 0;min-width:0}
+  .payment-checklist h2{margin:0 0 14px}
+  fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}
+  legend{font-weight:700;font-size:.9rem;margin-bottom:10px}
+  label{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-top:1px solid var(--line);font-size:.94rem;line-height:1.55}
+  input{flex:none;accent-color:var(--accent);width:20px;height:20px;margin:3px 0 0}
+  .checklist-note{font-size:.82rem;margin:18px 0 0}
+</style>
